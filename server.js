@@ -467,18 +467,40 @@ app.get('/terms-and-conditions', (req, res) => {
 app.get('/sitemap.xml', async (req, res) => {
   try {
     res.header('Content-Type', 'application/xml');
-    const lastmod = new Date().toISOString().split('T')[0];
+    res.header('Cache-Control', 'public, max-age=86400'); // cache 24h
+
+    // Static lastmod per page type — prevents Google ignoring unreliable dynamic dates
+    const lastmodCore      = '2026-06-29'; // home, about, contact, services, locations listing
+    const lastmodServices  = '2026-06-29'; // individual service detail pages
+    const lastmodLocations = '2026-06-29'; // individual city location pages
+
     const links = [
-      { url: '/', changefreq: 'daily', priority: 1.0, lastmod },
-      { url: '/about', changefreq: 'monthly', priority: 0.8, lastmod },
-      { url: '/contact', changefreq: 'monthly', priority: 0.8, lastmod },
-      { url: '/services', changefreq: 'weekly', priority: 0.9, lastmod },
-      { url: '/locations', changefreq: 'weekly', priority: 0.9, lastmod },
-      { url: '/privacy-policy', changefreq: 'yearly', priority: 0.3, lastmod },
-      { url: '/terms-and-conditions', changefreq: 'yearly', priority: 0.3, lastmod },
-      ...services.map(s => ({ url: `/services/${s.slug}`, changefreq: 'weekly', priority: 0.85, lastmod })),
-      ...locations.map(l => ({ url: `/pest-control-in/${l.slug}`, changefreq: 'weekly', priority: 0.85, lastmod }))
+      // ── Core pages ──
+      { url: '/',                    changefreq: 'daily',   priority: 1.0,  lastmod: lastmodCore },
+      { url: '/services',            changefreq: 'weekly',  priority: 0.95, lastmod: lastmodCore },
+      { url: '/locations',           changefreq: 'weekly',  priority: 0.95, lastmod: lastmodCore },
+      { url: '/about',               changefreq: 'monthly', priority: 0.7,  lastmod: lastmodCore },
+      { url: '/contact',             changefreq: 'monthly', priority: 0.7,  lastmod: lastmodCore },
+      { url: '/privacy-policy',      changefreq: 'yearly',  priority: 0.2,  lastmod: lastmodCore },
+      { url: '/terms-and-conditions',changefreq: 'yearly',  priority: 0.2,  lastmod: lastmodCore },
+
+      // ── Service detail pages (19 pages) ──
+      ...services.map(s => ({
+        url: `/services/${s.slug}`,
+        changefreq: 'weekly',
+        priority: 0.85,
+        lastmod: lastmodServices
+      })),
+
+      // ── City location pages (56 pages) ──
+      ...locations.map(l => ({
+        url: `/pest-control-in/${l.slug}`,
+        changefreq: 'weekly',
+        priority: 0.9,
+        lastmod: lastmodLocations
+      }))
     ];
+
     const stream = new SitemapStream({ hostname: 'https://pestcontrolnearme.co' });
     const data = await streamToPromise(Readable.from(links).pipe(stream));
     res.send(data.toString());
@@ -490,10 +512,22 @@ app.get('/sitemap.xml', async (req, res) => {
 // ── ROBOTS ──
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
-  res.send(`User-agent: *
-Allow: /
-Disallow: /private/
+  res.send(`# PestControlNearMe – robots.txt
+# https://pestcontrolnearme.co
 
+User-agent: *
+Allow: /
+
+# Block form submission result URLs (not indexable content)
+Disallow: /contact?
+Disallow: /*?success=
+
+# Block non-existent internal paths
+Disallow: /private/
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap
 Sitemap: https://pestcontrolnearme.co/sitemap.xml
 `);
 });
