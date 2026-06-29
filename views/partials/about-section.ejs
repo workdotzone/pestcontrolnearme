@@ -5,7 +5,7 @@
       <div class="about-image-col">
         <div class="about-image-wrap">
           <img src="/images/about.png" 
-            alt="Professional pest control team in <%= typeof heroLocation !== 'undefined' ? heroLocation : 'Mumbai' %>"
+            alt="Professional pest control team in <%= typeof location !== 'undefined' && location ? location.name : typeof heroLocation !== 'undefined' ? heroLocation : 'Mumbai' %>"
             width="580" height="440" loading="lazy"
             onerror="this.style.display='none'">
           <div class="about-badge-float">
@@ -24,7 +24,7 @@
       </div>
       <div class="about-content-col">
         <p class="section-tag">About Us</p>
-        <h2 class="section-title">Mumbai's Most Trusted Pest Control Since 2014</h2>
+        <h2 class="section-title">India's Most Trusted Pest Control Since 2014</h2>
         <p class="about-text">
           PestControlNearMe is India's leading professional pest management company, headquartered in Mumbai with service operations across 55+ cities. 
           For over a decade, we have protected homes, offices, restaurants, hospitals, and industrial facilities from all types of pest infestations.

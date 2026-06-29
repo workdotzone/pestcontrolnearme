@@ -1,5 +1,5 @@
 <!-- GOOGLE MAP SECTION COMPONENT -->
-<% var mapLoc = (typeof mapLocation !== 'undefined' && mapLocation) ? mapLocation : (typeof heroLocation !== 'undefined' && heroLocation) ? heroLocation : 'Mumbai'; %>
+<% var mapLoc = (typeof mapLocation !== 'undefined' && mapLocation) ? mapLocation : (typeof location !== 'undefined' && location && location.name) ? location.name : (typeof heroLocation !== 'undefined' && heroLocation) ? heroLocation : 'Mumbai'; %>
 <% var mapEmbedUrl = (typeof mapEmbed !== 'undefined' && mapEmbed) ? mapEmbed : (typeof page !== 'undefined' && page.mapEmbed) ? page.mapEmbed : 'https://maps.google.com/maps?q=Mumbai,Maharashtra&output=embed'; %>
 <section class="map-section section-pad bg-light" aria-label="Our Location on Map">
   <div class="container">
@@ -13,8 +13,8 @@
         <div class="map-info-item">
           <span class="map-info-icon">📍</span>
           <div>
-            <strong>Office Location</strong>
-            <p>Mumbai, Maharashtra – 400001</p>
+            <strong>Service Area</strong>
+            <p><%= typeof location !== 'undefined' && location ? location.name + ', ' + location.state : 'Mumbai, Maharashtra' %></p>
           </div>
         </div>
         <div class="map-info-item">

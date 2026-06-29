@@ -1,5 +1,5 @@
 <!-- CTA SECTION COMPONENT -->
-<% var ctaLoc = (typeof ctaLocation !== 'undefined' && ctaLocation) ? ctaLocation : (typeof heroLocation !== 'undefined' && heroLocation) ? heroLocation : 'Mumbai'; %>
+<% var ctaLoc = (typeof ctaLocation !== 'undefined' && ctaLocation) ? ctaLocation : (typeof location !== 'undefined' && location && location.name) ? location.name : (typeof heroLocation !== 'undefined' && heroLocation) ? heroLocation : 'Mumbai'; %>
 <% var ctaVariant = (typeof ctaVariant !== 'undefined') ? ctaVariant : 'primary'; %>
 <section class="cta-section cta-section--<%= ctaVariant %>" aria-label="Call to Action">
   <div class="container cta-inner">
