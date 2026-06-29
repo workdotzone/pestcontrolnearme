@@ -81,28 +81,7 @@ locals.page = {
 <!-- About Section -->
 <%- include('../../partials/about-section') %>
 
-<!-- Services in Chandigarh -->
-<section class="services-section section-pad bg-light" aria-label="Pest Control Services in Chandigarh">
-  <div class="container">
-    <div class="section-header text-center">
-      <p class="section-tag">Professional Services</p>
-      <h2 class="section-title">Comprehensive Pest Control Services in Chandigarh</h2>
-      <p class="section-desc">All pest problems solved with proven, effective treatments</p>
-    </div>
-    <div class="services-grid">
-      <% services.forEach(function(svc) { %>
-      <article class="service-card" itemscope itemtype="https://schema.org/Service">
-        <div class="service-card-icon"><%= svc.icon %></div>
-        <div class="service-card-body">
-          <h3 class="service-card-title" itemprop="name"><%= svc.name %> in Chandigarh</h3>
-          <p class="service-card-desc" itemprop="description"><%= svc.shortDesc %></p>
-        </div>
-        <a href="/services/<%= svc.slug %>" class="service-card-link btn btn-outline" aria-label="<%= svc.name %> in Chandigarh">Learn More →</a>
-      </article>
-      <% }); %>
-    </div>
-  </div>
-</section>
+<%- include('../../partials/services-section') %>
 
 <!-- CTA 1 -->
 <% var ctaVariant = 'primary'; var ctaLocation = 'Chandigarh'; %>

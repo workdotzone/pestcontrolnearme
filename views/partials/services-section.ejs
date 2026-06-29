@@ -1,5 +1,5 @@
 <!-- SERVICES SECTION COMPONENT -->
-<% var sectionLocation = (typeof heroLocation !== 'undefined' && heroLocation) ? heroLocation : 'Mumbai'; %>
+<% var sectionLocation = (typeof location !== 'undefined' && location && location.name) ? location.name : (typeof heroLocation !== 'undefined' && heroLocation) ? heroLocation : 'Mumbai'; %>
 <%
 var serviceImages = {
   'cockroach-control': 'Cockroach.png',
@@ -23,11 +23,11 @@ var serviceImages = {
   'herbal-pest-control': 'herbal-pest-control.png'
 };
 %>
-<section class="services-section section-pad bg-light" aria-label="Our Services">
+<section class="services-section section-pad bg-light" aria-label="Pest Control Services in <%= sectionLocation %>">
   <div class="container">
     <div class="section-header text-center">
-      <p class="section-tag">What We Do</p>
-      <h2 class="section-title">Complete Pest Control Services in <%= sectionLocation %></h2>
+      <p class="section-tag"><%= typeof location !== 'undefined' && location ? 'Professional Services' : 'What We Do' %></p>
+      <h2 class="section-title"><%= typeof location !== 'undefined' && location ? 'Comprehensive Pest Control Services in ' + sectionLocation : 'Complete Pest Control Services in ' + sectionLocation %></h2>
       <p class="section-desc">We offer 19 specialized pest control services to protect your home and business from every type of pest infestation.</p>
     </div>
     <div class="services-grid">
@@ -44,7 +44,7 @@ var serviceImages = {
           <% } %>
         </div>
         <div class="service-card-body">
-          <h3 class="service-card-title" itemprop="name"><%= svc.name %></h3>
+          <h3 class="service-card-title" itemprop="name"><%= typeof location !== 'undefined' && location ? svc.name + ' in ' + location.name : svc.name %></h3>
           <p class="service-card-desc" itemprop="description"><%= svc.shortDesc %></p>
           <ul class="service-card-features">
             <li>✅ Certified Technicians</li>
@@ -53,7 +53,7 @@ var serviceImages = {
           </ul>
         </div>
         <a href="/services/<%= svc.slug %>" class="service-card-link btn btn-outline"
-          itemprop="url" aria-label="Learn more about <%= svc.name %> in <%= sectionLocation %>">
+          itemprop="url" aria-label="<%= svc.name %> in <%= sectionLocation %>">
           Know More →
         </a>
       </article>
