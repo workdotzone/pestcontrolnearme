@@ -23,8 +23,17 @@ const stateToGeoCode = {
 const routeLines = []; // will print routes to paste into server.js
 
 locations.forEach(loc => {
-  const metaTitle = `Pest Control in ${loc.name} | Best Pest Management Services ${loc.state}`;
-  const metaDesc  = `Top-rated pest control in ${loc.name}, ${loc.state}. Cockroach, termite, mosquito, rodent & all pest services. Certified experts, same-day service, 3-month guarantee. Call now!`;
+  // Keep titles <= 60 and descriptions <= 160 characters so they are not truncated in search results
+  const metaTitle = [
+    `Pest Control in ${loc.name} | Best Pest Management in ${loc.state}`,
+    `Pest Control in ${loc.name} | Pest Management ${loc.state}`,
+    `Pest Control in ${loc.name} | Same-Day Pest Management`,
+    `Pest Control in ${loc.name} | Certified Experts`
+  ].find(t => t.length <= 60);
+  const metaDesc  = [
+    `Pest control in ${loc.name}, ${loc.state} for cockroaches, termites, mosquitoes, rodents & bed bugs. Same-day service, free inspection, 3-month guarantee.`,
+    `Pest control in ${loc.name} for cockroaches, termites, mosquitoes, rodents & bed bugs. Same-day service, free inspection, 3-month guarantee.`
+  ].find(d => d.length <= 160);
   const geoRegion = stateToGeoCode[loc.state] || 'IN';
   const geoPosition = `${loc.lat},${loc.lng}`;
 
@@ -88,7 +97,8 @@ locals.page = {
       "addressCountry":  "IN"
     },
     "geo": { "@type": "GeoCoordinates", "latitude": ${loc.lat}, "longitude": ${loc.lng} },
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "312" }
+    "image":       siteUrl + "/images/logo.png",
+    "parentOrganization": { "@id": siteUrl + "/#organization" }
   },
   faqSchema: {
     "@context": "https://schema.org",

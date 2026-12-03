@@ -36,9 +36,6 @@
   <meta name="ICBM" content="<%= page.geoPosition %>">
   <% } %>
 
-  <!-- Last Modified & Content Information -->
-  <meta http-equiv="last-modified" content="<%= page.lastModified || new Date().toISOString() %>">
-
   <!-- Canonical -->
   <link rel="canonical" href="<%= page.canonical || siteUrl + currentPath %>">
 
@@ -49,8 +46,6 @@
   <!-- Performance Hints -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="dns-prefetch" href="https://maps.googleapis.com">
-  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -76,15 +71,15 @@
   <meta name="twitter:image" content="<%= page.ogImage || siteUrl + '/images/og-image.jpg' %>">
   <meta name="twitter:image:alt" content="PestControlNearMe - Professional Pest Control Services in India">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <!-- Favicon, PWA manifest & theme -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0ea5e9">
 
-  <!-- Google Fonts – Lora -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Google Fonts – Lora & Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- CSS -->
@@ -95,11 +90,14 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "<%= siteUrl %>/#website",
     "name": "PestControlNearMe",
     "url": "<%= siteUrl %>",
+    "inLanguage": "en-IN",
     "description": "India's most trusted pest control company. Professional pest management services across 55+ cities.",
     "publisher": {
       "@type": "Organization",
+      "@id": "<%= siteUrl %>/#organization",
       "name": "PestControlNearMe",
       "url": "<%= siteUrl %>",
       "logo": {
@@ -114,8 +112,7 @@
         "contactType": "customer service",
         "areaServed": "IN",
         "availableLanguage": ["English", "Hindi"]
-      },
-      "sameAs": []
+      }
     }
   }
   </script>
@@ -141,22 +138,30 @@
 
   <!-- BreadcrumbList Schema -->
   <% if (page.breadcrumbs && page.breadcrumbs.length > 0) { %>
-  <script type="application/ld+json">
-  {
+  <script type="application/ld+json"><%- JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": [
-      <% page.breadcrumbs.forEach(function(crumb, i) { %>
-      {
-        "@type": "ListItem",
-        "position": <%= i + 1 %>,
-        "name": "<%= crumb.name %>",
-        "item": "<%= siteUrl %><%= crumb.url %>"
-      }<%= i < page.breadcrumbs.length - 1 ? ',' : '' %>
-      <% }); %>
-    ]
-  }
-  </script>
+    "itemListElement": page.breadcrumbs.map(function (crumb, i) {
+      return { "@type": "ListItem", "position": i + 1, "name": crumb.name, "item": siteUrl + crumb.url };
+    })
+  }).replace(/</g, '\\u003c') %></script>
+  <% } %>
+
+  <!-- WebPage Schema with Speakable (voice assistants / AI answers) -->
+  <% if (!page.noindex) { %>
+  <script type="application/ld+json"><%- JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": (page.canonical || siteUrl + currentPath) + "#webpage",
+    "url": page.canonical || siteUrl + currentPath,
+    "name": page.title,
+    "description": page.metaDesc,
+    "inLanguage": "en-IN",
+    "isPartOf": { "@id": siteUrl + "/#website" },
+    "publisher": { "@id": siteUrl + "/#organization" },
+    "primaryImageOfPage": { "@type": "ImageObject", "url": page.ogImage || siteUrl + "/images/og-image.jpg", "width": 1200, "height": 630 },
+    "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".hero-title", ".hero-subtitle", ".faq-question", ".faq-answer"] }
+  }).replace(/</g, '\\u003c') %></script>
   <% } %>
 </head>
 <body>

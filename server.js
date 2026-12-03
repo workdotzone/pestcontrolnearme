@@ -76,8 +76,8 @@ function getGenericFaqSchema(location) {
 // ── HOME ──
 app.get('/', (req, res) => {
   const page = {
-    title: "Best Pest Control Services in Mumbai | #1 Pest Control Near Me",
-    metaDesc: "Mumbai's most trusted pest control company. Professional cockroach, termite, mosquito, rodent & bed bug control. Same-day service | 3-month guarantee | Free inspection. Call now!",
+    title: "Best Pest Control Services in Mumbai | PestControlNearMe",
+    metaDesc: "Trusted pest control in Mumbai for cockroach, termite, mosquito, rodent & bed bug problems. Same-day service, free inspection and a 3-month guarantee.",
     keywords: "pest control mumbai, pest control near me, best pest control service mumbai, cockroach control mumbai, termite control mumbai, mosquito control mumbai, rodent control mumbai, bed bug control mumbai",
     canonical: "https://pestcontrolnearme.co/",
     ogTitle: "Best Pest Control Services in Mumbai | PestControlNearMe",
@@ -91,7 +91,8 @@ app.get('/', (req, res) => {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "PestControlNearMe",
-      "@id": "https://pestcontrolnearme.co",
+      "@id": "https://pestcontrolnearme.co/#localbusiness",
+      "parentOrganization": { "@id": "https://pestcontrolnearme.co/#organization" },
       "url": "https://pestcontrolnearme.co",
       "telephone": "+91-9453394533",
       "email": "jitendra.gupta700@gmail.com",
@@ -115,13 +116,6 @@ app.get('/', (req, res) => {
       "priceRange": "₹₹",
       "image": "https://pestcontrolnearme.co/images/logo.png",
       "description": "Mumbai's most trusted pest control company offering professional pest management services for homes and businesses.",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "bestRating": "5",
-        "worstRating": "1",
-        "ratingCount": "312"
-      },
       "areaServed": {
         "@type": "Country",
         "name": "India"
@@ -149,8 +143,8 @@ app.get('/', (req, res) => {
 // ── ABOUT ──
 app.get('/about', (req, res) => {
   const page = {
-    title: "About PestControlNearMe | Best Pest Control Company in Mumbai",
-    metaDesc: "Learn about PestControlNearMe – Mumbai's leading pest management company. 10+ years experience, 50,000+ satisfied customers, certified technicians. ISO 9001:2015 certified.",
+    title: "About PestControlNearMe | Pest Control Company in Mumbai",
+    metaDesc: "Meet PestControlNearMe, a Mumbai-based pest management company with 10+ years of experience, certified technicians and service in 55+ Indian cities.",
     keywords: "about pest control company mumbai, pest control company history, PestControlNearMe about, pest control company india",
     canonical: "https://pestcontrolnearme.co/about",
     ogTitle: "About PestControlNearMe | India's Trusted Pest Control Company",
@@ -161,6 +155,7 @@ app.get('/about', (req, res) => {
     schema: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://pestcontrolnearme.co/#organization",
       "name": "PestControlNearMe",
       "url": "https://pestcontrolnearme.co",
       "logo": "https://pestcontrolnearme.co/images/logo.png",
@@ -185,8 +180,7 @@ app.get('/about', (req, res) => {
         "contactType": "customer service",
         "areaServed": "IN",
         "availableLanguage": ["English", "Hindi"]
-      },
-      "sameAs": []
+      }
     }),
     breadcrumbs: [{ name: "Home", url: "/" }, { name: "About Us", url: "/about" }]
   };
@@ -250,7 +244,7 @@ app.post('/contact', (req, res) => {
 // ── SERVICES LISTING ──
 app.get('/services', (req, res) => {
   const page = {
-    title: "All Pest Control Services in Mumbai | Complete Pest Management",
+    title: "Pest Control Services in Mumbai | All 19 Treatments",
     metaDesc: "Explore all 19 pest control services in Mumbai – cockroach, termite, mosquito, rodent, bed bug, ant, fly control & more. Professional & affordable. Call now!",
     keywords: "pest control services mumbai, all pest control services near me, cockroach control, termite control, mosquito control, rodent control, bed bug control",
     canonical: "https://pestcontrolnearme.co/services",
@@ -308,20 +302,16 @@ app.get('/services/:slug', (req, res) => {
       "url": "https://pestcontrolnearme.co/services/" + service.slug,
       "provider": {
         "@type": "LocalBusiness",
+        "@id": "https://pestcontrolnearme.co/#localbusiness",
         "name": "PestControlNearMe",
         "url": "https://pestcontrolnearme.co",
         "telephone": "+91-9453394533",
+        "image": "https://pestcontrolnearme.co/images/logo.png",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Mumbai",
           "addressRegion": "Maharashtra",
           "addressCountry": "IN"
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "bestRating": "5",
-          "ratingCount": "312"
         }
       },
       "areaServed": { "@type": "City", "name": "Mumbai" },
@@ -402,7 +392,7 @@ app.get('/pest-control-in/mira-road', (req, res) => res.render('pages/locations/
 // ── ALL LOCATIONS PAGE ──
 app.get('/locations', (req, res) => {
   const page = {
-    title: "Pest Control Services Across India | 55+ Cities | PestControlNearMe",
+    title: "Pest Control Services in 55+ Indian Cities | Locations",
     metaDesc: "PestControlNearMe provides professional pest control services across 55+ cities in India. Find expert pest control near you today! Same-day service available.",
     keywords: "pest control near me india, pest control all cities india, pest control services india, pest control company india",
     canonical: "https://pestcontrolnearme.co/locations",
@@ -470,9 +460,9 @@ app.get('/sitemap.xml', async (req, res) => {
     res.header('Cache-Control', 'public, max-age=86400'); // cache 24h
 
     // Static lastmod per page type — prevents Google ignoring unreliable dynamic dates
-    const lastmodCore      = '2026-06-29'; // home, about, contact, services, locations listing
-    const lastmodServices  = '2026-06-29'; // individual service detail pages
-    const lastmodLocations = '2026-06-29'; // individual city location pages
+    const lastmodCore      = '2026-12-03'; // home, about, contact, services, locations listing
+    const lastmodServices  = '2026-12-03'; // individual service detail pages
+    const lastmodLocations = '2026-12-03'; // individual city location pages
 
     const links = [
       // ── Core pages ──
@@ -529,7 +519,42 @@ Disallow: /api/
 
 # Sitemap
 Sitemap: https://pestcontrolnearme.co/sitemap.xml
+
+# AI search / answer engines: plain-text site summary at https://pestcontrolnearme.co/llms.txt
 `);
+});
+
+// ── LLMS.TXT — plain-text map of the site for AI search & answer engines ──
+app.get('/llms.txt', (req, res) => {
+  const site = 'https://pestcontrolnearme.co';
+  const lines = [
+    '# PestControlNearMe',
+    '',
+    '> Professional pest control for homes and businesses across 55+ Indian cities, headquartered in Mumbai. ' +
+      'Services include cockroach, termite, mosquito, rodent and bed bug control. Same-day service, free inspection, ' +
+      '3-month service guarantee. Phone: ' + res.locals.phone + '. Hours: Monday–Sunday, 6:00 AM–10:00 PM IST.',
+    '',
+    '## Key pages',
+    '- [Home](' + site + '/): Overview of services, process and FAQs',
+    '- [All services](' + site + '/services): ' + services.length + ' pest control treatments',
+    '- [Service locations](' + site + '/locations): ' + locations.length + ' cities served',
+    '- [About](' + site + '/about): Company background',
+    '- [Contact](' + site + '/contact): Free inspection and quote',
+    '',
+    '## Services',
+    ...services.map(sv => '- [' + sv.name + '](' + site + '/services/' + sv.slug + '): ' + sv.shortDesc),
+    '',
+    '## Cities',
+    ...locations.map(l => '- [Pest Control in ' + l.name + '](' + site + '/pest-control-in/' + l.slug + '): ' + l.name + ', ' + l.state),
+    '',
+    '## Optional',
+    '- [Privacy policy](' + site + '/privacy-policy)',
+    '- [Terms and conditions](' + site + '/terms-and-conditions)',
+    ''
+  ];
+  res.type('text/plain; charset=utf-8');
+  res.set('Cache-Control', 'public, max-age=86400');
+  res.send(lines.join('\n'));
 });
 
 // 404

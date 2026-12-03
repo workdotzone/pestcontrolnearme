@@ -1,6 +1,6 @@
 <!-- GOOGLE MAP SECTION COMPONENT -->
 <% var mapLoc = (typeof mapLocation !== 'undefined' && mapLocation) ? mapLocation : (typeof location !== 'undefined' && location && location.name) ? location.name : (typeof heroLocation !== 'undefined' && heroLocation) ? heroLocation : 'Mumbai'; %>
-<% var mapEmbedUrl = (typeof mapEmbed !== 'undefined' && mapEmbed) ? mapEmbed : (typeof page !== 'undefined' && page.mapEmbed) ? page.mapEmbed : 'https://maps.google.com/maps?q=Mumbai,Maharashtra&output=embed'; %>
+<% var mapEmbedUrl = (typeof mapEmbed !== 'undefined' && mapEmbed) ? mapEmbed : (typeof location !== 'undefined' && location && location.mapEmbed) ? location.mapEmbed : (typeof page !== 'undefined' && page.mapEmbed) ? page.mapEmbed : 'https://maps.google.com/maps?q=Mumbai,Maharashtra&output=embed'; %>
 <section class="map-section section-pad bg-light" aria-label="Our Location on Map">
   <div class="container">
     <div class="section-header text-center">

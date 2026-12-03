@@ -2,25 +2,25 @@
 <% var sectionLocation = (typeof location !== 'undefined' && location && location.name) ? location.name : (typeof heroLocation !== 'undefined' && heroLocation) ? heroLocation : 'Mumbai'; %>
 <%
 var serviceImages = {
-  'cockroach-control': 'Cockroach.png',
-  'termite-control': 'Termite.png',
-  'mosquito-control': 'Mosquito.png',
-  'rodent-control': 'Rodent.png',
-  'bed-bug-control': 'Bed-Bug.png',
-  'ant-control': 'Ant.png',
-  'fly-control': 'Fly.png',
-  'lizard-control': 'Lizard.png',
-  'spider-control': 'Spider.png',
-  'wasp-bee-control': 'Wasp-Bee.png',
-  'wood-borer-control': 'Wood-Borer.png',
-  'bird-control': 'Bird.png',
-  'snake-control': 'Snake.png',
-  'silverfish-control': 'Silverfish.png',
-  'stored-product-pest-control': 'Stored-Product.png',
-  'general-pest-control': 'General-Pest-Control.png',
-  'dog-tick-control': 'Dog-ticks.png',
-  'eco-friendly-pest-control': 'ecofriendly-pest-control.png',
-  'herbal-pest-control': 'herbal-pest-control.png'
+  'cockroach-control': 'Cockroach.jpg',
+  'termite-control': 'Termite.jpg',
+  'mosquito-control': 'Mosquito.jpg',
+  'rodent-control': 'Rodent.jpg',
+  'bed-bug-control': 'Bed-Bug.jpg',
+  'ant-control': 'Ant.jpg',
+  'fly-control': 'Fly.jpg',
+  'lizard-control': 'Lizard.jpg',
+  'spider-control': 'Spider.jpg',
+  'wasp-bee-control': 'Wasp-Bee.jpg',
+  'wood-borer-control': null,
+  'bird-control': 'Bird.jpg',
+  'snake-control': 'Snake.jpg',
+  'silverfish-control': 'Silverfish.jpg',
+  'stored-product-pest-control': 'Stored-Product.jpg',
+  'general-pest-control': 'General-Pest-Control.jpg',
+  'dog-tick-control': 'Dog-ticks.jpg',
+  'eco-friendly-pest-control': 'ecofriendly-pest-control.jpg',
+  'herbal-pest-control': 'herbal-pest-control.jpg'
 };
 %>
 <section class="services-section section-pad bg-light" aria-label="Pest Control Services in <%= sectionLocation %>">
@@ -36,7 +36,7 @@ var serviceImages = {
       <article class="service-card" itemscope itemtype="https://schema.org/Service">
         <div class="service-card-img-wrap">
           <% if (svcImg) { %>
-            <img src="/images/<%= svcImg %>" alt="<%= svc.name %>" class="service-card-img" loading="lazy"
+            <img src="/images/<%= svcImg %>" alt="<%= svc.name %>" class="service-card-img" width="768" height="512" loading="lazy" decoding="async"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="service-card-icon-fallback" style="display:none"><%= svc.icon %></div>
           <% } else { %>

@@ -21,7 +21,7 @@
       </div>
     </div>
     
-    <div class="reviews-grid" itemscope itemtype="https://schema.org/ItemList">
+    <div class="reviews-grid">
       <% var reviews = [
         { name: 'Priya Sharma', city: 'Mumbai', rating: 5, date: '12 Jan 2026', service: 'Cockroach Control', text: 'Absolutely fantastic service! Our kitchen was infested with cockroaches for months. After PestControlNearMe\'s treatment, we haven\'t seen a single cockroach in 4 months. The technician was professional, punctual and very thorough. Highly recommend!', img: 'reviewer-1.jpg' },
         { name: 'Rajesh Kumar', city: 'Delhi', rating: 5, date: '28 Feb 2026', service: 'Termite Control', text: 'Discovered termite damage in my antique wooden furniture. The team came same day and did a comprehensive treatment. Their post-construction termite treatment was very thorough. Excellent work and great value for money.', img: 'reviewer-2.jpg' },
@@ -31,35 +31,27 @@
         { name: 'Vikram Singh', city: 'Hyderabad', rating: 4, date: '08 Feb 2026', service: 'Termite Control', text: 'Very professional service for termite control in my newly constructed home. The technician explained every step of the treatment process. Minor delay in scheduling but the treatment quality was excellent.', img: 'reviewer-6.jpg' }
       ]; %>
       <% reviews.forEach(function(review, i) { %>
-      <article class="review-card" itemscope itemtype="https://schema.org/Review" itemprop="itemListElement">
-        <!-- itemReviewed: required by Google for Review schema -->
-        <div itemprop="itemReviewed" itemscope itemtype="https://schema.org/LocalBusiness">
-          <meta itemprop="name" content="PestControlNearMe">
-          <meta itemprop="url" content="https://pestcontrolnearme.co">
-        </div>
+      <article class="review-card">
         <div class="review-header">
           <div class="reviewer-avatar">
-            <img src="/images/<%= review.img %>" alt="<%= review.name %>" width="56" height="56" loading="lazy"
-              onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 56 56\'%3E%3Ccircle cx=\'28\' cy=\'28\' r=\'28\' fill=\'%230ea5e9\'/%3E%3Ctext x=\'28\' y=\'35\' text-anchor=\'middle\' fill=\'white\' font-size=\'22\' font-family=\'Arial\'%3E<%= review.name.charAt(0) %>%3C/text%3E%3C/svg%3E'">
+            <span class="reviewer-initial" aria-hidden="true"><%= review.name.charAt(0) %></span>
           </div>
           <div class="reviewer-info">
-            <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-              <strong class="reviewer-name" itemprop="name"><%= review.name %></strong>
+            <span>
+              <strong class="reviewer-name"><%= review.name %></strong>
             </span>
             <span class="reviewer-city">📍 <%= review.city %></span>
           </div>
-          <div class="review-stars" aria-label="<%= review.rating %> out of 5 stars" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
-            <meta itemprop="ratingValue" content="<%= review.rating %>">
-            <meta itemprop="bestRating" content="5">
+          <div class="review-stars" aria-label="<%= review.rating %> out of 5 stars">
             <% for(var s=1; s<=5; s++) { %>
             <span class="<%= s <= review.rating ? 'star-filled' : 'star-empty' %>">★</span>
             <% } %>
           </div>
         </div>
         <div class="review-service-tag"><%= review.service %></div>
-        <p class="review-text" itemprop="reviewBody">"<%= review.text %>"</p>
+        <p class="review-text">"<%= review.text %>"</p>
         <footer class="review-footer">
-          <time class="review-date" datetime="<%= review.date %>"><%= review.date %></time>
+          <span class="review-date"><%= review.date %></span>
           <span class="review-verified">✅ Verified Customer</span>
         </footer>
       </article>

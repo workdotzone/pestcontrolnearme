@@ -6,7 +6,7 @@ const services = [
     icon: "🪳",
     heroTitle: "Expert Cockroach Control Services in Mumbai",
     heroSubtitle: "Say Goodbye to Cockroaches Forever – Safe, Fast & Guaranteed",
-    metaTitle: "Cockroach Control Services in Mumbai | Best Pest Control Near Me",
+    metaTitle: "Cockroach Control in Mumbai | Best Pest Control Near Me",
     metaDesc: "Get rid of cockroaches with our professional cockroach control services in Mumbai. Safe, effective & affordable treatment. Call now for instant quote!",
     keywords: "cockroach control mumbai, cockroach pest control near me, cockroach exterminator mumbai",
     content: `<p>Cockroaches are one of the most resilient pests that can infest your home or business. Our professional cockroach control services in Mumbai use advanced gel baiting technology combined with residual spray treatments to eliminate cockroaches at the source.</p>
@@ -42,7 +42,7 @@ const services = [
     icon: "🐛",
     heroTitle: "Professional Termite Control Services in Mumbai",
     heroSubtitle: "Protect Your Property from Silent Destroyers – Termite-Free Guarantee",
-    metaTitle: "Termite Control Services in Mumbai | Anti-Termite Treatment Near Me",
+    metaTitle: "Termite Control in Mumbai | Anti-Termite Treatment Near Me",
     metaDesc: "Professional termite control services in Mumbai. Pre-construction & post-construction anti-termite treatment. Get expert consultation & free inspection today!",
     keywords: "termite control mumbai, anti termite treatment mumbai, termite pest control near me",
     content: `<p>Termites cause billions of rupees in structural damage every year in India. Our professional termite control services in Mumbai offer comprehensive protection through soil treatment, wood treatment, and advanced baiting systems.</p>
@@ -71,7 +71,7 @@ const services = [
     icon: "🦟",
     heroTitle: "Professional Mosquito Control Services in Mumbai",
     heroSubtitle: "Enjoy Mosquito-Free Living – Advanced Treatment for Complete Protection",
-    metaTitle: "Mosquito Control Services in Mumbai | Mosquito Pest Control Near Me",
+    metaTitle: "Mosquito Control in Mumbai | Mosquito Pest Control Near Me",
     metaDesc: "Professional mosquito control services in Mumbai. Fogging, larviciding & residual spray treatments. Protect your family from dengue & malaria. Call now!",
     keywords: "mosquito control mumbai, mosquito pest control near me, mosquito fogging service mumbai",
     content: `<p>Mosquitoes are not just annoying – they carry deadly diseases like dengue, malaria, chikungunya, and Zika virus. Our professional mosquito control services in Mumbai provide comprehensive protection through thermal fogging, ULV (Ultra-Low Volume) misting, and larviciding treatments.</p>
@@ -98,7 +98,7 @@ const services = [
     icon: "🐀",
     heroTitle: "Expert Rodent Control Services in Mumbai",
     heroSubtitle: "Eliminate Rats & Mice Permanently – Professional Rodent Management",
-    metaTitle: "Rodent Control Services in Mumbai | Rat & Mouse Pest Control Near Me",
+    metaTitle: "Rodent Control in Mumbai | Rat & Mouse Pest Control Near Me",
     metaDesc: "Professional rodent control services in Mumbai. Eliminate rats & mice with expert baiting, trapping & rodent-proofing. Safe for family & pets. Call now!",
     keywords: "rodent control mumbai, rat control near me, mouse control mumbai, rodent pest control",
     content: `<p>Rodents like rats and mice cause significant property damage and spread dangerous diseases like leptospirosis, salmonellosis, and plague. Our professional rodent control services in Mumbai use an integrated approach combining baiting, trapping, and exclusion techniques.</p>
@@ -125,7 +125,7 @@ const services = [
     icon: "🛏️",
     heroTitle: "Professional Bed Bug Control Services in Mumbai",
     heroSubtitle: "Sleep Peacefully Again – Complete Bed Bug Elimination Guaranteed",
-    metaTitle: "Bed Bug Control Services in Mumbai | Bed Bug Treatment Near Me",
+    metaTitle: "Bed Bug Control in Mumbai | Bed Bug Treatment Near Me",
     metaDesc: "Professional bed bug control services in Mumbai. Heat treatment & chemical spray for complete bed bug elimination. 100% satisfaction guarantee. Book now!",
     keywords: "bed bug control mumbai, bed bug treatment near me, bed bug pest control mumbai",
     content: `<p>Bed bugs are parasitic insects that feed on human blood, causing itchy bites, skin rashes, and psychological distress. Our professional bed bug control services in Mumbai use a combination of steam heat treatment and insecticide application for complete elimination.</p>
@@ -152,7 +152,7 @@ const services = [
     icon: "🐜",
     heroTitle: "Professional Ant Control Services in Mumbai",
     heroSubtitle: "Eliminate Ant Colonies Permanently – Safe & Effective Treatment",
-    metaTitle: "Ant Control Services in Mumbai | Ant Pest Control Near Me",
+    metaTitle: "Ant Control in Mumbai | Ant Pest Control Near Me",
     metaDesc: "Professional ant control services in Mumbai. Gel baiting & spray treatment for complete ant elimination. Safe for family & pets. Get instant quote!",
     keywords: "ant control mumbai, ant pest control near me, ant infestation treatment mumbai",
     content: `<p>Ants may seem harmless but can contaminate food, cause structural damage (carpenter ants), and deliver painful bites. Our professional ant control services in Mumbai use targeted gel baiting and perimeter spray treatments to eliminate entire ant colonies.</p>
@@ -180,7 +180,7 @@ const services = [
     icon: "🪰",
     heroTitle: "Professional Fly Control Services in Mumbai",
     heroSubtitle: "Eliminate Flies Completely – Hygienic Solutions for Home & Business",
-    metaTitle: "Fly Control Services in Mumbai | Fly Pest Control Near Me",
+    metaTitle: "Fly Control in Mumbai | Fly Pest Control Near Me",
     metaDesc: "Professional fly control services in Mumbai. UV light traps, residual spray & baiting for complete fly elimination. Ideal for restaurants & food businesses.",
     keywords: "fly control mumbai, fly pest control near me, fly control service mumbai",
     content: `<p>Flies are major disease vectors, spreading typhoid, cholera, dysentery, and food poisoning. Our professional fly control services in Mumbai combine multiple methods including UV light traps, residual insecticide spray, and fly baiting for comprehensive fly management.</p>
@@ -207,7 +207,7 @@ const services = [
     icon: "🦎",
     heroTitle: "Professional Lizard Control Services in Mumbai",
     heroSubtitle: "Keep Lizards Out Permanently – Safe & Humane Treatment",
-    metaTitle: "Lizard Control Services in Mumbai | Lizard Pest Control Near Me",
+    metaTitle: "Lizard Control in Mumbai | Lizard Pest Control Near Me",
     metaDesc: "Professional lizard control services in Mumbai. Humane repellent treatment to keep lizards out of your home. Safe for family & pets. Call now!",
     keywords: "lizard control mumbai, lizard repellent treatment near me, lizard pest control mumbai",
     content: `<p>While lizards are generally harmless, their droppings can contaminate food surfaces and their sudden appearance can be distressing. Our professional lizard control services in Mumbai use safe, humane repellents to keep lizards away from your home and business.</p>
@@ -233,7 +233,7 @@ const services = [
     icon: "🕷️",
     heroTitle: "Professional Spider Control Services in Mumbai",
     heroSubtitle: "Spider-Free Home Guaranteed – Safe & Effective Treatment",
-    metaTitle: "Spider Control Services in Mumbai | Spider Pest Control Near Me",
+    metaTitle: "Spider Control in Mumbai | Spider Pest Control Near Me",
     metaDesc: "Professional spider control services in Mumbai. Residual spray & web clearing treatment to eliminate spiders. Safe for family. Get instant quote!",
     keywords: "spider control mumbai, spider pest control near me, spider removal mumbai",
     content: `<p>While most spiders are harmless, some species can deliver painful or even venomous bites. Cobwebs also create an unpleasant and unhygienic environment. Our professional spider control services in Mumbai eliminate spiders and prevent their return through targeted residual spray treatments.</p>
@@ -260,7 +260,7 @@ const services = [
     icon: "🐝",
     heroTitle: "Professional Wasp & Bee Control Services in Mumbai",
     heroSubtitle: "Safe Nest Removal by Experts – Protect Your Family from Stings",
-    metaTitle: "Wasp & Bee Control Services in Mumbai | Nest Removal Near Me",
+    metaTitle: "Wasp & Bee Control in Mumbai | Nest Removal Near Me",
     metaDesc: "Professional wasp and bee nest removal services in Mumbai. Safe, expert removal with full protective equipment. Emergency service available. Call now!",
     keywords: "wasp control mumbai, bee removal near me, wasp nest removal mumbai",
     content: `<p>Wasps and bees can pose serious health risks, especially to those allergic to stings. Removing nests without professional help can provoke aggressive attack. Our trained technicians safely remove wasp and bee nests using proper protective equipment and approved treatments.</p>
@@ -287,7 +287,7 @@ const services = [
     icon: "🪵",
     heroTitle: "Professional Wood Borer Control Services in Mumbai",
     heroSubtitle: "Save Your Furniture & Wooden Structures – Expert Wood Borer Treatment",
-    metaTitle: "Wood Borer Control Services in Mumbai | Wood Borer Treatment Near Me",
+    metaTitle: "Wood Borer Control in Mumbai | Wood Borer Treatment Near Me",
     metaDesc: "Professional wood borer control services in Mumbai. Protect furniture & wooden structures with expert treatment. Early detection saves thousands. Call now!",
     keywords: "wood borer control mumbai, wood borer treatment near me, wood borer pest control",
     content: `<p>Wood borers silently destroy furniture, flooring, and wooden structures from the inside out. By the time damage is visible, significant destruction has already occurred. Our professional wood borer control services in Mumbai use specialized insecticide injection and spray treatments to eliminate these destructive pests.</p>
@@ -313,7 +313,7 @@ const services = [
     icon: "🐦",
     heroTitle: "Professional Bird Control Services in Mumbai",
     heroSubtitle: "Humane Bird Deterrents for Homes & Businesses – Anti-Bird Netting & Spikes",
-    metaTitle: "Bird Control Services in Mumbai | Anti-Bird Net Installation Near Me",
+    metaTitle: "Bird Control in Mumbai | Anti-Bird Net Installation Near Me",
     metaDesc: "Professional bird control services in Mumbai. Anti-bird netting, spikes & repellent gel installation. Humane & effective pigeon/crow control. Call now!",
     keywords: "bird control mumbai, anti bird net mumbai, pigeon control near me, bird deterrent mumbai",
     content: `<p>Birds like pigeons and crows create significant nuisance through droppings, noise, and property damage. Bird droppings are highly acidic and can damage building facades, vehicles, and HVAC systems. Our humane bird control services protect your property without harming birds.</p>
@@ -340,7 +340,7 @@ const services = [
     icon: "🐍",
     heroTitle: "Professional Snake Control Services in Mumbai",
     heroSubtitle: "Expert Snake Removal – Keep Your Property Safe from Snake Intrusion",
-    metaTitle: "Snake Control Services in Mumbai | Snake Removal Near Me",
+    metaTitle: "Snake Control in Mumbai | Snake Removal Near Me",
     metaDesc: "Professional snake removal and control services in Mumbai. Expert handling of venomous & non-venomous snakes. Emergency same-day service. Call now!",
     keywords: "snake control mumbai, snake removal near me, snake pest control mumbai",
     content: `<p>Encountering a snake on your property can be terrifying and potentially dangerous. Our trained and certified snake handlers provide safe snake removal, relocation, and exclusion services across Mumbai. We handle both venomous and non-venomous species.</p>
@@ -367,7 +367,7 @@ const services = [
     icon: "🐟",
     heroTitle: "Professional Silverfish Control Services in Mumbai",
     heroSubtitle: "Protect Your Books, Paper & Clothing from Silverfish Damage",
-    metaTitle: "Silverfish Control Services in Mumbai | Silverfish Treatment Near Me",
+    metaTitle: "Silverfish Control in Mumbai | Silverfish Treatment Near Me",
     metaDesc: "Professional silverfish control services in Mumbai. Protect books, documents & fabric with effective treatment. Safe & affordable. Get instant quote!",
     keywords: "silverfish control mumbai, silverfish treatment near me, silverfish pest control",
     content: `<p>Silverfish are nocturnal pests that damage books, important documents, wallpaper, clothing, and stored food. They thrive in humid, dark environments like basements, bathrooms, and attics. Our professional silverfish control services eliminate these destructive pests permanently.</p>
@@ -394,7 +394,7 @@ const services = [
     icon: "🌾",
     heroTitle: "Stored Product Pest Control Services in Mumbai",
     heroSubtitle: "Protect Your Food Stock – Expert Treatment for Warehouses & Homes",
-    metaTitle: "Stored Product Pest Control Mumbai | Grain Weevil & Moth Treatment",
+    metaTitle: "Stored Product Pest Control Mumbai | Weevil & Moth Control",
     metaDesc: "Professional stored product pest control in Mumbai. Eliminate grain weevils, flour beetles & moth infestations. Safe for food storage. Call now!",
     keywords: "stored product pest control mumbai, grain weevil treatment, flour moth control mumbai",
     content: `<p>Stored product pests like grain weevils, flour beetles, rice moths, and warehouse mites can destroy large quantities of stored food commodities. Our specialized stored product pest control services protect homes, grocery stores, warehouses, and food processing facilities.</p>
@@ -421,8 +421,8 @@ const services = [
     icon: "🐕",
     heroTitle: "Dog Tick Control Services in Mumbai",
     heroSubtitle: "Protect Your Pets & Home from Ticks – Safe & Effective Treatment",
-    metaTitle: "Dog Tick Control Services in Mumbai | Pet Tick Treatment Near Me",
-    metaDesc: "Professional dog tick control services in Mumbai. Safe tick treatment for pets and home environment. Protect your dogs and family from tick-borne diseases. Call now!",
+    metaTitle: "Dog Tick Control in Mumbai | Pet Tick Treatment Near Me",
+    metaDesc: "Professional dog tick control services in Mumbai. Safe tick treatment for pets and home environment. Protect your dogs and family from tick-borne diseases.",
     keywords: "dog tick control mumbai, tick treatment for dogs mumbai, pet tick control near me",
     content: `<p>Ticks are dangerous external parasites that attach to dogs and can spread serious diseases like Lyme disease, Ehrlichiosis, and Rocky Mountain spotted fever. Our professional dog tick control services in Mumbai provide comprehensive treatment for both your pets and home environment.</p>
     <h3>Our Dog Tick Control Services</h3>
@@ -457,8 +457,8 @@ const services = [
     icon: "🌿",
     heroTitle: "Eco-Friendly Pest Control Services in Mumbai",
     heroSubtitle: "Green Pest Control – Safe for Family, Pets & Planet",
-    metaTitle: "Eco-Friendly Pest Control Mumbai | Green Pest Treatment Near Me",
-    metaDesc: "Professional eco-friendly pest control services in Mumbai. 100% safe, non-toxic treatments for homes with children & pets. WHO-approved green products. Call now!",
+    metaTitle: "Eco-Friendly Pest Control in Mumbai | Green Pest Treatment",
+    metaDesc: "Professional eco-friendly pest control services in Mumbai. 100% safe, non-toxic treatments for homes with children & pets. WHO-approved green products.",
     keywords: "eco friendly pest control mumbai, green pest control mumbai, safe pest control near me",
     content: `<p>Our eco-friendly pest control services use 100% natural, non-toxic, and biodegradable products to eliminate pests without harming your family, pets, or the environment. Ideal for homes with children, elderly, or sensitive individuals.</p>
     <h3>Why Choose Eco-Friendly Pest Control?</h3>
@@ -494,8 +494,8 @@ const services = [
     icon: "🌱",
     heroTitle: "Herbal Pest Control Services in Mumbai",
     heroSubtitle: "100% Natural Herbal Treatment – No Chemicals, No Worries",
-    metaTitle: "Herbal Pest Control Services Mumbai | Natural Pest Treatment Near Me",
-    metaDesc: "Professional herbal pest control services in Mumbai. 100% natural plant-based treatments, chemical-free and safe for family and pets. Call now for free consultation!",
+    metaTitle: "Herbal Pest Control in Mumbai | Natural Pest Treatment",
+    metaDesc: "Professional herbal pest control services in Mumbai. 100% natural plant-based treatments, chemical-free and safe for family and pets. Free consultation.",
     keywords: "herbal pest control mumbai, natural pest control mumbai, chemical free pest control near me",
     content: `<p>Our herbal pest control services harness the power of nature to eliminate pests safely and effectively. Using plant-derived extracts, essential oils, and botanical compounds, we provide a completely chemical-free pest management solution.</p>
     <h3>What is Herbal Pest Control?</h3>
@@ -532,7 +532,7 @@ const services = [
     icon: "🏠",
     heroTitle: "General Pest Control Services in Mumbai",
     heroSubtitle: "Complete Home & Office Pest Protection – All Pests, One Solution",
-    metaTitle: "General Pest Control Services in Mumbai | Pest Control Near Me",
+    metaTitle: "General Pest Control in Mumbai | Pest Control Near Me",
     metaDesc: "Professional general pest control services in Mumbai for homes & offices. Covers all common pests – cockroaches, ants, mosquitoes, rodents & more. Call now!",
     keywords: "general pest control mumbai, pest control near me, pest control service mumbai",
     content: `<p>Our comprehensive general pest control services provide complete protection against all common household and commercial pests. Our Annual Maintenance Contract (AMC) packages offer the most cost-effective solution for ongoing pest-free living in Mumbai.</p>

@@ -1160,6 +1160,7 @@ p:last-child { margin-bottom: 0; }
 .review-card:hover { border-color: var(--sky-300); box-shadow: var(--shadow-md); transform: translateY(-3px); }
 .review-header { display: flex; align-items: center; gap: .85rem; margin-bottom: .75rem; }
 .reviewer-avatar img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--sky-200); }
+.reviewer-initial { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #0ea5e9; color: #fff; font-size: 1.35rem; font-weight: 700; border: 2px solid var(--sky-200); }
 .reviewer-name { display: block; font-weight: 700; color: var(--gray-800); font-size: .95rem; }
 .reviewer-city { font-size: .78rem; color: var(--gray-400); }
 .review-stars { margin-left: auto; color: #f59e0b; font-size: 1rem; flex-shrink: 0; }
