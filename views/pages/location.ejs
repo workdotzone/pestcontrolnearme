@@ -47,7 +47,7 @@
 
 <!-- CTA 1 -->
 <% var ctaVariant = 'primary'; var ctaLocation = location.name; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- Location-specific content -->
 <section class="section-pad">
@@ -101,7 +101,7 @@
 
 <!-- CTA 2 -->
 <% ctaVariant = 'secondary'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- Location-specific FAQ -->
 <section class="faq-section section-pad" aria-label="FAQ">
@@ -140,7 +140,7 @@
 
 <!-- CTA 3 -->
 <% ctaVariant = 'tertiary'; ctaLocation = location.name; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- Nearby Locations -->
 <section class="section-pad bg-light">
@@ -172,6 +172,6 @@
 
 <!-- Final CTA -->
 <% ctaVariant = 'primary'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <%- include('../partials/footer') %>

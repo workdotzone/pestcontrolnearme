@@ -15,6 +15,20 @@ locals.location = {
   desc:       "Mira Road's rapidly growing residential towers require professional pest management programs for healthy living standards."
 };
 
+// Visible FAQs (rendered in the FAQ section) – also the source of the FAQPage schema
+var locationFaqs = [
+        { q: 'What is the #1 rated pest control company in Mira-Bhayandar?', a: 'PestControlNearMe is consistently rated the #1 pest control company in Mira-Bhayandar with a 4.9-star rating from 300+ verified customer reviews. Our commitment to quality service, safety, and customer satisfaction sets us apart from competitors.' },
+        { q: 'How much does professional pest control cost in Mira-Bhayandar?', a: 'Pest control costs in Mira-Bhayandar vary based on service type, property size, and infestation severity. Cockroach control starts from affordable rates, while comprehensive treatments vary accordingly. We provide transparent quotes with zero hidden charges. Contact us for a free customized quote today.' },
+        { q: 'Can you provide same-day pest control service in Mira-Bhayandar?', a: 'Yes! We offer same-day pest control in Mira-Bhayandar for most pest problems. Call us immediately with your pest issue, and we often dispatch a certified technician on the same day. Emergency situations receive priority scheduling.' },
+        { q: 'What neighborhoods and areas in Mira-Bhayandar do you service?', a: 'We service all residential colonies, commercial complexes, industrial zones, hospitals, hotels, restaurants, offices, warehouses, and every area across Mira-Bhayandar and surrounding suburbs. Our network covers the entire metropolitan area.' },
+        { q: 'Are your pest control treatments safe for children, elderly, and pets in Mira-Bhayandar?', a: 'Absolutely yes. All treatments in Mira-Bhayandar use WHO-approved, government-certified, safe chemicals. Our trained technicians follow strict safety protocols. We provide specific precautions and guidance for families with children and pets.' },
+        { q: 'What exactly does your 3-month service guarantee include?', a: 'Our 3-month guarantee is industry-leading. If pests return within 3 months of treatment in Mira-Bhayandar, we will re-treat your property completely free, including all labor and materials. This covers all pest types in your service agreement.' },
+        { q: 'How do I book pest control services in Mira-Bhayandar?', a: 'Call us, WhatsApp us, fill our online form, or email us. Appointments are typically confirmed within 30 minutes. Same-day service is frequently available depending on technician availability and service urgency.' },
+        { q: 'Do you offer specialized commercial pest control in Mira-Bhayandar?', a: 'Yes, we provide specialized commercial pest control for offices, restaurants, hotels, hospitals, schools, warehouses, factories, and all commercial establishments in Mira-Bhayandar with customized service schedules.' },
+        { q: 'How long does a typical pest control treatment take in Mira-Bhayandar?', a: 'Treatment duration depends on property size and pest type. Most residential cockroach/general pest treatments take 30-60 minutes. Termite and large-scale treatments may take longer. Our technician informs you of expected time before starting work.' },
+        { q: 'Do I need to vacate my property during pest control treatment in Mira-Bhayandar?', a: 'For most treatments in Mira-Bhayandar, you do not need to leave your property. For certain special treatments like fumigation, we advise staying away for specified hours for safety. Our technician provides complete guidance.' }
+      ];
+
 locals.page = {
   title:       "Pest Control in Mira-Bhayandar | Pest Management Maharashtra",
   metaDesc:    "Pest control in Mira-Bhayandar, Maharashtra for cockroaches, termites, mosquitoes, rodents & bed bugs. Same-day service, free inspection, 3-month guarantee.",
@@ -51,15 +65,9 @@ locals.page = {
   faqSchema: {
     "@context": "https://schema.org",
     "@type":    "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "What is the best pest control company in Mira-Bhayandar?", "acceptedAnswer": { "@type": "Answer", "text": "PestControlNearMe is rated the #1 pest control company in Mira-Bhayandar with a 4.9-star rating, 200+ government-certified technicians, and an industry-leading 3-month service guarantee." } },
-      { "@type": "Question", "name": "How much does professional pest control cost in Mira-Bhayandar?", "acceptedAnswer": { "@type": "Answer", "text": "Pest control prices in Mira-Bhayandar depend on the specific service type, property size, pest infestation severity, and treatment frequency. We provide transparent, competitive quotes. Contact us for a free inspection and customized quote." } },
-      { "@type": "Question", "name": "Do you offer emergency pest control services in Mira-Bhayandar?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, we provide same-day emergency pest control services in Mira-Bhayandar. Whether it\'s termites, cockroaches, or bed bugs, call us immediately for urgent assistance available 24/7." } },
-      { "@type": "Question", "name": "What areas of Mira-Bhayandar do you service?", "acceptedAnswer": { "@type": "Answer", "text": "We serve all residential areas, commercial complexes, industrial zones, hospitals, hotels, restaurants, and all establishments across Mira-Bhayandar and its suburbs with our network of trained technicians." } },
-      { "@type": "Question", "name": "Is your pest control service safe for families and pets in Mira-Bhayandar?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely yes. All pest control treatments in Mira-Bhayandar use WHO-approved, government-certified, safe chemicals. Our technicians follow strict safety protocols to protect your family, children, and pets." } },
-      { "@type": "Question", "name": "What is your service guarantee in Mira-Bhayandar?", "acceptedAnswer": { "@type": "Answer", "text": "We offer an industry-leading 3-month service guarantee. If pests return within 3 months of treatment in Mira-Bhayandar, we will re-treat your property absolutely free of charge." } },
-      { "@type": "Question", "name": "How quickly can I book pest control in Mira-Bhayandar?", "acceptedAnswer": { "@type": "Answer", "text": "You can book online, via WhatsApp, or by phone. Most appointments in Mira-Bhayandar are confirmed within 30 minutes, and same-day service is often available depending on technician availability." } }
-    ]
+    "mainEntity": locationFaqs.map(function (f) {
+      return { "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } };
+    })
   }
 };
 %>
@@ -86,7 +94,7 @@ locals.page = {
 
 <!-- CTA 1 -->
 <% var ctaVariant = 'primary'; var ctaLocation = 'Mira-Bhayandar'; %>
-<%- include('../../partials/cta') %>
+<%- include('../../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- Detailed Content Section - Main -->
 <section class="section-pad">
@@ -208,7 +216,7 @@ locals.page = {
 
 <!-- CTA 2 -->
 <% ctaVariant = 'secondary'; ctaLocation = 'Mira-Bhayandar'; %>
-<%- include('../../partials/cta') %>
+<%- include('../../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- FAQ Section - Expanded -->
 <section class="faq-section section-pad bg-light" aria-label="Frequently Asked Questions about Pest Control in Mira-Bhayandar">
@@ -219,18 +227,7 @@ locals.page = {
       <p class="section-desc">Find answers to your pest control questions</p>
     </div>
     <div class="faq-wrapper">
-      <% var locationFaqs = [
-        { q: 'What is the #1 rated pest control company in Mira-Bhayandar?', a: 'PestControlNearMe is consistently rated the #1 pest control company in Mira-Bhayandar with a 4.9-star rating from 300+ verified customer reviews. Our commitment to quality service, safety, and customer satisfaction sets us apart from competitors.' },
-        { q: 'How much does professional pest control cost in Mira-Bhayandar?', a: 'Pest control costs in Mira-Bhayandar vary based on service type, property size, and infestation severity. Cockroach control starts from affordable rates, while comprehensive treatments vary accordingly. We provide transparent quotes with zero hidden charges. Contact us for a free customized quote today.' },
-        { q: 'Can you provide same-day pest control service in Mira-Bhayandar?', a: 'Yes! We offer same-day pest control in Mira-Bhayandar for most pest problems. Call us immediately with your pest issue, and we often dispatch a certified technician on the same day. Emergency situations receive priority scheduling.' },
-        { q: 'What neighborhoods and areas in Mira-Bhayandar do you service?', a: 'We service all residential colonies, commercial complexes, industrial zones, hospitals, hotels, restaurants, offices, warehouses, and every area across Mira-Bhayandar and surrounding suburbs. Our network covers the entire metropolitan area.' },
-        { q: 'Are your pest control treatments safe for children, elderly, and pets in Mira-Bhayandar?', a: 'Absolutely yes. All treatments in Mira-Bhayandar use WHO-approved, government-certified, safe chemicals. Our trained technicians follow strict safety protocols. We provide specific precautions and guidance for families with children and pets.' },
-        { q: 'What exactly does your 3-month service guarantee include?', a: 'Our 3-month guarantee is industry-leading. If pests return within 3 months of treatment in Mira-Bhayandar, we will re-treat your property completely free, including all labor and materials. This covers all pest types in your service agreement.' },
-        { q: 'How do I book pest control services in Mira-Bhayandar?', a: 'Call us, WhatsApp us, fill our online form, or email us. Appointments are typically confirmed within 30 minutes. Same-day service is frequently available depending on technician availability and service urgency.' },
-        { q: 'Do you offer specialized commercial pest control in Mira-Bhayandar?', a: 'Yes, we provide specialized commercial pest control for offices, restaurants, hotels, hospitals, schools, warehouses, factories, and all commercial establishments in Mira-Bhayandar with customized service schedules.' },
-        { q: 'How long does a typical pest control treatment take in Mira-Bhayandar?', a: 'Treatment duration depends on property size and pest type. Most residential cockroach/general pest treatments take 30-60 minutes. Termite and large-scale treatments may take longer. Our technician informs you of expected time before starting work.' },
-        { q: 'Do I need to vacate my property during pest control treatment in Mira-Bhayandar?', a: 'For most treatments in Mira-Bhayandar, you do not need to leave your property. For certain special treatments like fumigation, we advise staying away for specified hours for safety. Our technician provides complete guidance.' }
-      ]; %>
+      
       <% locationFaqs.forEach(function(item, i) { %>
       <div class="faq-item" itemscope itemtype="https://schema.org/Question">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-<%= i %>" itemprop="name">
@@ -252,7 +249,7 @@ locals.page = {
 
 <!-- CTA 3 -->
 <% ctaVariant = 'tertiary'; ctaLocation = 'Mira-Bhayandar'; %>
-<%- include('../../partials/cta') %>
+<%- include('../../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- Nearby Locations -->
 <section class="section-pad bg-light">
@@ -282,6 +279,6 @@ locals.page = {
 
 <!-- Final CTA -->
 <% ctaVariant = 'primary'; ctaLocation = 'Mira-Bhayandar'; %>
-<%- include('../../partials/cta') %>
+<%- include('../../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <%- include('../../partials/footer') %>

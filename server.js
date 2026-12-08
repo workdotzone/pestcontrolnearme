@@ -10,6 +10,24 @@ const locations = require('./data/locations');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Date the site content was last meaningfully updated (sitemap <lastmod> and WebPage dateModified)
+const SITE_UPDATED = '2026-12-08';
+
+// One URL per page: 301 trailing-slash and upper-case variants to the canonical lower-case path.
+// Asset paths (with a file extension) are left alone because image names are case-sensitive.
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const p = req.path;
+  if (/\.[a-z0-9]+$/i.test(p)) return next();
+  let clean = p.length > 1 ? p.replace(/\/+$/, '') : p;
+  clean = clean.toLowerCase();
+  if (clean !== p) {
+    const qs = req.originalUrl.slice(req.path.length);
+    return res.redirect(301, (clean || '/') + qs);
+  }
+  next();
+});
+
 // Security & Performance Middleware
 app.use(compression());
 app.use(helmet({
@@ -51,6 +69,9 @@ app.use((req, res, next) => {
   res.locals.phone2 = "+91 94533 94533";
   res.locals.email = "jitendra.gupta700@gmail.com";
   res.locals.currentPath = req.path;
+  res.locals.siteUpdated = SITE_UPDATED;
+  // Let Vercel's edge cache HTML near Indian visitors; browsers always revalidate.
+  if (req.method === 'GET' || req.method === 'HEAD') res.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
   next();
 });
 
@@ -237,6 +258,7 @@ app.get('/contact', (req, res) => {
 
 // Contact form handler
 app.post('/contact', (req, res) => {
+  res.set('Cache-Control', 'no-store');
   // In production, integrate with email service / CRM
   res.redirect('/contact?success=1');
 });
@@ -460,9 +482,9 @@ app.get('/sitemap.xml', async (req, res) => {
     res.header('Cache-Control', 'public, max-age=86400'); // cache 24h
 
     // Static lastmod per page type — prevents Google ignoring unreliable dynamic dates
-    const lastmodCore      = '2026-12-03'; // home, about, contact, services, locations listing
-    const lastmodServices  = '2026-12-03'; // individual service detail pages
-    const lastmodLocations = '2026-12-03'; // individual city location pages
+    const lastmodCore      = SITE_UPDATED; // home, about, contact, services, locations listing
+    const lastmodServices  = SITE_UPDATED; // individual service detail pages
+    const lastmodLocations = SITE_UPDATED; // individual city location pages
 
     const links = [
       // ── Core pages ──

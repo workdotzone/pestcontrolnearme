@@ -36,8 +36,7 @@ var serviceImages = {
       <article class="service-card" itemscope itemtype="https://schema.org/Service">
         <div class="service-card-img-wrap">
           <% if (svcImg) { %>
-            <img src="/images/<%= svcImg %>" alt="<%= svc.name %>" class="service-card-img" width="768" height="512" loading="lazy" decoding="async"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="/images/<%= svcImg %>" alt="<%= svc.name %>" class="service-card-img" width="768" height="512" loading="lazy" decoding="async">
             <div class="service-card-icon-fallback" style="display:none"><%= svc.icon %></div>
           <% } else { %>
             <div class="service-card-icon-fallback"><%= svc.icon %></div>

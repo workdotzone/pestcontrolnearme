@@ -83,7 +83,7 @@
 
 <!-- CTA -->
 <% var ctaVariant = 'primary'; var ctaLocation = 'Mumbai'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- FAQ -->
 <%- include('../partials/faq-section') %>
@@ -93,6 +93,6 @@
 
 <!-- Final CTA -->
 <% ctaVariant = 'secondary'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <%- include('../partials/footer') %>
