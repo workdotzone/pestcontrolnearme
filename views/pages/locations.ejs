@@ -49,7 +49,7 @@
 
 <!-- CTA -->
 <% var ctaVariant = 'primary'; var ctaLocation = 'India'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- Location Content -->
 <section class="section-pad bg-light">
@@ -87,6 +87,6 @@
 
 <!-- Final CTA -->
 <% ctaVariant = 'secondary'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <%- include('../partials/footer') %>

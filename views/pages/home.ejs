@@ -25,14 +25,14 @@
 
 <!-- CTA 1 -->
 <% var ctaVariant = 'primary'; var ctaLocation = 'Mumbai'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- Location Section -->
 <%- include('../partials/location-section') %>
 
 <!-- CTA 2 -->
 <% ctaVariant = 'secondary'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- How We Work Process -->
 <section class="process-section section-pad">
@@ -84,7 +84,7 @@
 
 <!-- CTA 3 -->
 <% ctaVariant = 'tertiary'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- Clients -->
 <%- include('../partials/clients') %>
@@ -94,6 +94,6 @@
 
 <!-- Final CTA -->
 <% ctaVariant = 'primary'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <%- include('../partials/footer') %>

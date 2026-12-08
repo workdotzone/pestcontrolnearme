@@ -28,8 +28,7 @@
     <div class="about-grid">
       <div class="about-image-col">
         <div class="about-image-wrap">
-          <img src="/images/about.jpg" alt="PestControlNearMe team" width="600" height="900" loading="lazy" decoding="async"
-            onerror="this.style.display='none'">
+          <img src="/images/about.jpg" alt="PestControlNearMe team" width="600" height="900" loading="lazy" decoding="async">
           <div class="about-badge-float">
             <div class="float-badge">
               <span class="badge-num">2014</span>
@@ -131,13 +130,13 @@
 
 <!-- CTA -->
 <% var ctaVariant = 'primary'; var ctaLocation = 'Mumbai'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- Reviews -->
 <%- include('../partials/reviews') %>
 
 <!-- Final CTA -->
 <% ctaVariant = 'secondary'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <%- include('../partials/footer') %>

@@ -4,11 +4,30 @@ const helmet = require('helmet');
 const path = require('path');
 const { SitemapStream, streamToPromise } = require('sitemap');
 const { Readable } = require('stream');
+const nodemailer = require('nodemailer');
 const services = require('./data/services');
 const locations = require('./data/locations');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Date the site content was last meaningfully updated (sitemap <lastmod> and WebPage dateModified)
+const SITE_UPDATED = '2026-12-08';
+
+// One URL per page: 301 trailing-slash and upper-case variants to the canonical lower-case path.
+// Asset paths (with a file extension) are left alone because image names are case-sensitive.
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const p = req.path;
+  if (/\.[a-z0-9]+$/i.test(p)) return next();
+  let clean = p.length > 1 ? p.replace(/\/+$/, '') : p;
+  clean = clean.toLowerCase();
+  if (clean !== p) {
+    const qs = req.originalUrl.slice(req.path.length);
+    return res.redirect(301, (clean || '/') + qs);
+  }
+  next();
+});
 
 // Security & Performance Middleware
 app.use(compression());
@@ -51,6 +70,9 @@ app.use((req, res, next) => {
   res.locals.phone2 = "+91 94533 94533";
   res.locals.email = "jitendra.gupta700@gmail.com";
   res.locals.currentPath = req.path;
+  res.locals.siteUpdated = SITE_UPDATED;
+  // Let Vercel's edge cache HTML near Indian visitors; browsers always revalidate.
+  if (req.method === 'GET' || req.method === 'HEAD') res.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
   next();
 });
 
@@ -235,10 +257,72 @@ app.get('/contact', (req, res) => {
   res.render('pages/contact', { page, query: req.query });
 });
 
-// Contact form handler
-app.post('/contact', (req, res) => {
-  // In production, integrate with email service / CRM
-  res.redirect('/contact?success=1');
+// ── CONTACT FORM → EMAIL (Gmail SMTP with a Google App Password) ──
+// Vercel environment variables (never commit these):
+//   GMAIL_USER          required – the Gmail address that sends, e.g. jitendra.gupta700@gmail.com
+//   GMAIL_APP_PASSWORD  required – 16-character App Password (needs 2-Step Verification on that account)
+//   CONTACT_TO_EMAIL    optional – where enquiries go (default: GMAIL_USER)
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clip = (v, n) => String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, n);   // single-line fields
+
+let mailer = null; // created on first use so a missing config never breaks page rendering
+function getMailer() {
+  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) throw new Error('GMAIL_USER / GMAIL_APP_PASSWORD not set');
+  if (!mailer) {
+    mailer = nodemailer.createTransport({
+      host: 'smtp.gmail.com', port: 465, secure: true,
+      auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD.replace(/\s/g, '') },
+      connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 10000
+    });
+  }
+  return mailer;
+}
+
+async function sendLeadEmail(lead) {
+  const rows = [
+    ['Name', lead.name], ['Phone', lead.phone], ['Email', lead.email || '—'], ['Service', lead.service],
+    ['City', lead.city], ['Details', lead.message || '—'], ['Page', lead.page], ['Received', lead.received]
+  ];
+  await getMailer().sendMail({
+    from: { name: 'PestControlNearMe Website', address: process.env.GMAIL_USER },
+    to: process.env.CONTACT_TO_EMAIL || process.env.GMAIL_USER,
+    replyTo: lead.email || undefined,
+    subject: `New enquiry: ${lead.service} in ${lead.city} – ${lead.name}`,
+    text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
+    html: '<h2>New pest control enquiry</h2><table cellpadding="6" style="border-collapse:collapse">' +
+      rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${escapeHtml(v).replace(/\n/g, '<br>')}</td></tr>`).join('') +
+      `</table><p><a href="tel:${escapeHtml(lead.phone.replace(/\s/g, ''))}">Call ${escapeHtml(lead.name)}</a></p>`
+  });
+}
+
+app.post('/contact', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const b = req.body || {};
+  // Honeypot: real visitors never see or fill this field
+  if (b.website) return res.redirect(303, '/contact?success=1');
+
+  const digits = String(b.phone || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+  const serviceObj = services.find(s => s.slug === b.service);
+  const lead = {
+    name: clip(b.name, 100),
+    phone: digits.length === 10 ? '+91 ' + digits : '',
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(b.email || '').trim()) ? clip(b.email, 200) : '',
+    service: serviceObj ? serviceObj.name : (b.service === 'general' ? 'General Pest Inspection' : clip(b.service, 100) || 'Service not specified'),
+    city: clip(b.city, 100),
+    message: String(b.message || '').trim().slice(0, 2000),
+    page: clip(req.get('referer'), 300) || '/contact',
+    received: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'
+  };
+  if (!lead.name || !lead.phone) return res.redirect(303, '/contact?error=invalid#contact-form');
+
+  try {
+    await sendLeadEmail(lead);
+    res.redirect(303, '/contact?success=1');
+  } catch (err) {
+    // Keep the lead in the server logs so it is never lost, then ask the visitor to call.
+    console.error('[contact] email failed:', err.message, 'LEAD', JSON.stringify(lead));
+    res.redirect(303, '/contact?error=send#contact-form');
+  }
 });
 
 // ── SERVICES LISTING ──
@@ -460,9 +544,9 @@ app.get('/sitemap.xml', async (req, res) => {
     res.header('Cache-Control', 'public, max-age=86400'); // cache 24h
 
     // Static lastmod per page type — prevents Google ignoring unreliable dynamic dates
-    const lastmodCore      = '2026-12-03'; // home, about, contact, services, locations listing
-    const lastmodServices  = '2026-12-03'; // individual service detail pages
-    const lastmodLocations = '2026-12-03'; // individual city location pages
+    const lastmodCore      = SITE_UPDATED; // home, about, contact, services, locations listing
+    const lastmodServices  = SITE_UPDATED; // individual service detail pages
+    const lastmodLocations = SITE_UPDATED; // individual city location pages
 
     const links = [
       // ── Core pages ──

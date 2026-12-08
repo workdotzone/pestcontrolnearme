@@ -24,6 +24,16 @@
     <div style="background:#dcfce7;border:2px solid #22c55e;border-radius:12px;padding:1.5rem;text-align:center;margin-bottom:2rem;color:#166534;font-weight:600;">
       ✅ Thank you for contacting us! We will reach out within 30 minutes.
     </div>
+    <% } else if (typeof query !== 'undefined' && query.error) { %>
+    <div role="alert" style="background:#fef2f2;border:2px solid #ef4444;border-radius:12px;padding:1.5rem;text-align:center;margin-bottom:2rem;color:#991b1b;font-weight:600;">
+      <% if (query.error === 'invalid') { %>
+        ⚠️ Please enter your name and a valid 10-digit mobile number.
+      <% } else { %>
+        ⚠️ Sorry, we couldn't send your request. Please call
+        <a href="tel:<%= phone.replace(/\s/g,'') %>"><%= phone %></a> or
+        <a href="https://wa.me/91<%= phone.replace(/[^0-9]/g,'').slice(-10) %>" rel="nofollow noopener" target="_blank">WhatsApp us</a>.
+      <% } %>
+    </div>
     <% } %>
     <div class="contact-page-grid">
       <!-- Form -->
@@ -96,6 +106,6 @@
 
 <!-- CTA -->
 <% var ctaVariant = 'primary'; var ctaLocation = 'Mumbai'; %>
-<%- include('../partials/cta') %>
+<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <%- include('../partials/footer') %>
