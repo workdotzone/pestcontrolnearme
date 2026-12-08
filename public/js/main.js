@@ -98,7 +98,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      if (phone && phone.value && !/^[0-9]{10}$/.test(phone.value.replace(/\s/g, ''))) {
+      // Accept 10-digit mobiles typed with or without +91 / 0 and spaces or dashes
+      const phoneDigits = phone ? phone.value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '') : '';
+      if (phone && phone.value && !/^[0-9]{10}$/.test(phoneDigits)) {
         phone.style.borderColor = '#ef4444';
         valid = false;
       }

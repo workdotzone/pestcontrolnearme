@@ -256,11 +256,67 @@ app.get('/contact', (req, res) => {
   res.render('pages/contact', { page, query: req.query });
 });
 
-// Contact form handler
-app.post('/contact', (req, res) => {
+// ── CONTACT FORM → EMAIL (Resend HTTP API, no extra dependency) ──
+// Vercel environment variables:
+//   RESEND_API_KEY      required – https://resend.com/api-keys
+//   CONTACT_TO_EMAIL    optional – where enquiries go (default: site email)
+//   CONTACT_FROM_EMAIL  optional – verified sender, e.g. "PestControlNearMe <leads@pestcontrolnearme.co>"
+//                       (default Resend test sender only delivers to the Resend account owner's address)
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clip = (v, n) => String(v || '').trim().slice(0, n);
+
+async function sendLeadEmail(lead, toEmail) {
+  const rows = [
+    ['Name', lead.name], ['Phone', lead.phone], ['Email', lead.email || '—'], ['Service', lead.service],
+    ['City', lead.city], ['Details', lead.message || '—'], ['Page', lead.page], ['Received', lead.received]
+  ];
+  const resp = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.CONTACT_FROM_EMAIL || 'PestControlNearMe <onboarding@resend.dev>',
+      to: [toEmail],
+      reply_to: lead.email || undefined,
+      subject: `New enquiry: ${lead.service} in ${lead.city} – ${lead.name}`,
+      text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
+      html: '<h2>New pest control enquiry</h2><table cellpadding="6" style="border-collapse:collapse">' +
+        rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${escapeHtml(v).replace(/\n/g, '<br>')}</td></tr>`).join('') +
+        `</table><p><a href="tel:${escapeHtml(lead.phone)}">Call ${escapeHtml(lead.name)}</a></p>`
+    }),
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!resp.ok) throw new Error('Resend ' + resp.status + ' ' + (await resp.text()).slice(0, 300));
+}
+
+app.post('/contact', async (req, res) => {
   res.set('Cache-Control', 'no-store');
-  // In production, integrate with email service / CRM
-  res.redirect('/contact?success=1');
+  const b = req.body || {};
+  // Honeypot: real visitors never see or fill this field
+  if (b.website) return res.redirect(303, '/contact?success=1');
+
+  const digits = String(b.phone || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+  const serviceObj = services.find(s => s.slug === b.service);
+  const lead = {
+    name: clip(b.name, 100),
+    phone: digits.length === 10 ? '+91 ' + digits : '',
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(b.email || '').trim()) ? clip(b.email, 200) : '',
+    service: serviceObj ? serviceObj.name : (b.service === 'general' ? 'General Pest Inspection' : clip(b.service, 100)),
+    city: clip(b.city, 100),
+    message: clip(b.message, 2000),
+    page: clip(req.get('referer'), 300) || '/contact',
+    received: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'
+  };
+  if (!lead.name || !lead.phone) return res.redirect(303, '/contact?error=invalid#contact-form');
+
+  try {
+    if (!process.env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not set');
+    await sendLeadEmail(lead, process.env.CONTACT_TO_EMAIL || res.locals.email);
+    res.redirect(303, '/contact?success=1');
+  } catch (err) {
+    // Keep the lead in the server logs so it is never lost, then ask the visitor to call.
+    console.error('[contact] email failed:', err.message, 'LEAD', JSON.stringify(lead));
+    res.redirect(303, '/contact?error=send#contact-form');
+  }
 });
 
 // ── SERVICES LISTING ──
