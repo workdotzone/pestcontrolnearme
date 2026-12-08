@@ -287,7 +287,7 @@ async function sendLeadEmail(lead) {
     from: { name: 'PestControlNearMe Website', address: process.env.GMAIL_USER },
     to: process.env.CONTACT_TO_EMAIL || process.env.GMAIL_USER,
     replyTo: lead.email || undefined,
-    subject: `New enquiry: ${lead.service} in ${lead.city} – ${lead.name}`,
+    subject: `Pest Control Near Me – New enquiry: ${lead.service} in ${lead.city} (${lead.name})`,
     text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
     html: '<h2>New pest control enquiry</h2><table cellpadding="6" style="border-collapse:collapse">' +
       rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${escapeHtml(v).replace(/\n/g, '<br>')}</td></tr>`).join('') +
