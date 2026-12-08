@@ -4,6 +4,7 @@ const helmet = require('helmet');
 const path = require('path');
 const { SitemapStream, streamToPromise } = require('sitemap');
 const { Readable } = require('stream');
+const nodemailer = require('nodemailer');
 const services = require('./data/services');
 const locations = require('./data/locations');
 
@@ -256,36 +257,42 @@ app.get('/contact', (req, res) => {
   res.render('pages/contact', { page, query: req.query });
 });
 
-// ── CONTACT FORM → EMAIL (Resend HTTP API, no extra dependency) ──
-// Vercel environment variables:
-//   RESEND_API_KEY      required – https://resend.com/api-keys
-//   CONTACT_TO_EMAIL    optional – where enquiries go (default: site email)
-//   CONTACT_FROM_EMAIL  optional – verified sender, e.g. "PestControlNearMe <leads@pestcontrolnearme.co>"
-//                       (default Resend test sender only delivers to the Resend account owner's address)
+// ── CONTACT FORM → EMAIL (Gmail SMTP with a Google App Password) ──
+// Vercel environment variables (never commit these):
+//   GMAIL_USER          required – the Gmail address that sends, e.g. jitendra.gupta700@gmail.com
+//   GMAIL_APP_PASSWORD  required – 16-character App Password (needs 2-Step Verification on that account)
+//   CONTACT_TO_EMAIL    optional – where enquiries go (default: GMAIL_USER)
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const clip = (v, n) => String(v || '').trim().slice(0, n);
+const clip = (v, n) => String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, n);   // single-line fields
 
-async function sendLeadEmail(lead, toEmail) {
+let mailer = null; // created on first use so a missing config never breaks page rendering
+function getMailer() {
+  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) throw new Error('GMAIL_USER / GMAIL_APP_PASSWORD not set');
+  if (!mailer) {
+    mailer = nodemailer.createTransport({
+      host: 'smtp.gmail.com', port: 465, secure: true,
+      auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD.replace(/\s/g, '') },
+      connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 10000
+    });
+  }
+  return mailer;
+}
+
+async function sendLeadEmail(lead) {
   const rows = [
     ['Name', lead.name], ['Phone', lead.phone], ['Email', lead.email || '—'], ['Service', lead.service],
     ['City', lead.city], ['Details', lead.message || '—'], ['Page', lead.page], ['Received', lead.received]
   ];
-  const resp = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { 'Authorization': 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: process.env.CONTACT_FROM_EMAIL || 'PestControlNearMe <onboarding@resend.dev>',
-      to: [toEmail],
-      reply_to: lead.email || undefined,
-      subject: `New enquiry: ${lead.service} in ${lead.city} – ${lead.name}`,
-      text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
-      html: '<h2>New pest control enquiry</h2><table cellpadding="6" style="border-collapse:collapse">' +
-        rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${escapeHtml(v).replace(/\n/g, '<br>')}</td></tr>`).join('') +
-        `</table><p><a href="tel:${escapeHtml(lead.phone)}">Call ${escapeHtml(lead.name)}</a></p>`
-    }),
-    signal: AbortSignal.timeout(8000)
+  await getMailer().sendMail({
+    from: { name: 'PestControlNearMe Website', address: process.env.GMAIL_USER },
+    to: process.env.CONTACT_TO_EMAIL || process.env.GMAIL_USER,
+    replyTo: lead.email || undefined,
+    subject: `New enquiry: ${lead.service} in ${lead.city} – ${lead.name}`,
+    text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
+    html: '<h2>New pest control enquiry</h2><table cellpadding="6" style="border-collapse:collapse">' +
+      rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${escapeHtml(v).replace(/\n/g, '<br>')}</td></tr>`).join('') +
+      `</table><p><a href="tel:${escapeHtml(lead.phone.replace(/\s/g, ''))}">Call ${escapeHtml(lead.name)}</a></p>`
   });
-  if (!resp.ok) throw new Error('Resend ' + resp.status + ' ' + (await resp.text()).slice(0, 300));
 }
 
 app.post('/contact', async (req, res) => {
@@ -300,17 +307,16 @@ app.post('/contact', async (req, res) => {
     name: clip(b.name, 100),
     phone: digits.length === 10 ? '+91 ' + digits : '',
     email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(b.email || '').trim()) ? clip(b.email, 200) : '',
-    service: serviceObj ? serviceObj.name : (b.service === 'general' ? 'General Pest Inspection' : clip(b.service, 100)),
+    service: serviceObj ? serviceObj.name : (b.service === 'general' ? 'General Pest Inspection' : clip(b.service, 100) || 'Service not specified'),
     city: clip(b.city, 100),
-    message: clip(b.message, 2000),
+    message: String(b.message || '').trim().slice(0, 2000),
     page: clip(req.get('referer'), 300) || '/contact',
     received: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'
   };
   if (!lead.name || !lead.phone) return res.redirect(303, '/contact?error=invalid#contact-form');
 
   try {
-    if (!process.env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not set');
-    await sendLeadEmail(lead, process.env.CONTACT_TO_EMAIL || res.locals.email);
+    await sendLeadEmail(lead);
     res.redirect(303, '/contact?success=1');
   } catch (err) {
     // Keep the lead in the server logs so it is never lost, then ask the visitor to call.
