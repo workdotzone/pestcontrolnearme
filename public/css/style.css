@@ -1521,3 +1521,6 @@ p:last-child { margin-bottom: 0; }
 .city-local-card h3 { font-size: 1.1rem; margin-bottom: .75rem; }
 .city-local-card ul { padding-left: 1.1rem; margin: 0; }
 .city-area-list { columns: 2; }
+.service-link-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .75rem; }
+.service-link-list a { display: block; background: var(--white); border: 1px solid var(--gray-200, #e5e7eb); border-radius: var(--radius-lg); padding: .85rem 1rem; font-weight: 600; color: var(--gray-800, #1f2937); transition: border-color .2s, color .2s; }
+.service-link-list a:hover, .service-link-list a:focus-visible { border-color: var(--primary); color: var(--primary); }

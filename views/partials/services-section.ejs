@@ -30,6 +30,14 @@ var serviceImages = {
       <h2 class="section-title"><%= typeof location !== 'undefined' && location ? 'Comprehensive Pest Control Services in ' + sectionLocation : 'Complete Pest Control Services in ' + sectionLocation %></h2>
       <p class="section-desc">We offer 19 specialized pest control services to protect your home and business from every type of pest infestation.</p>
     </div>
+    <% if (typeof location !== 'undefined' && location) { %>
+    <!-- City pages: compact links (the full cards with descriptions live on the home and /services pages) -->
+    <ul class="service-link-list">
+      <% services.forEach(function(svc) { %>
+      <li><a href="/services/<%= svc.slug %>"><span aria-hidden="true"><%= svc.icon %></span> <%= svc.name %> in <%= location.name %></a></li>
+      <% }); %>
+    </ul>
+    <% } else { %>
     <div class="services-grid">
       <% services.forEach(function(svc) { %>
       <% var svcImg = serviceImages[svc.slug]; %>
@@ -58,6 +66,7 @@ var serviceImages = {
       </article>
       <% }); %>
     </div>
+    <% } %>
     <div class="text-center mt-4">
       <a href="/services" class="btn btn-primary btn-lg">View All 19 Services</a>
     </div>
