@@ -12,7 +12,14 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Date the site content was last meaningfully updated (sitemap <lastmod> and WebPage dateModified)
-const SITE_UPDATED = '2026-12-08';
+const SITE_UPDATED = '2026-12-14';
+
+// Official social profiles – used in the footer and as schema.org "sameAs" entity links
+const SOCIAL_LINKS = {
+  facebook:  'https://www.facebook.com/Pestcontrolnearmemumbai/',
+  instagram: 'https://www.instagram.com/pestcontrolnearme01/'
+};
+const SAME_AS = Object.values(SOCIAL_LINKS);
 
 // One URL per page: 301 trailing-slash and upper-case variants to the canonical lower-case path.
 // Asset paths (with a file extension) are left alone because image names are case-sensitive.
@@ -71,6 +78,8 @@ app.use((req, res, next) => {
   res.locals.email = "jitendra.gupta700@gmail.com";
   res.locals.currentPath = req.path;
   res.locals.siteUpdated = SITE_UPDATED;
+  res.locals.socialLinks = SOCIAL_LINKS;
+  res.locals.sameAs = SAME_AS;
   // Let Vercel's edge cache HTML near Indian visitors; browsers always revalidate.
   if (req.method === 'GET' || req.method === 'HEAD') res.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
   next();
@@ -115,6 +124,7 @@ app.get('/', (req, res) => {
       "name": "PestControlNearMe",
       "@id": "https://pestcontrolnearme.co/#localbusiness",
       "parentOrganization": { "@id": "https://pestcontrolnearme.co/#organization" },
+      "sameAs": SAME_AS,
       "url": "https://pestcontrolnearme.co",
       "telephone": "+91-9453394533",
       "email": "jitendra.gupta700@gmail.com",
@@ -180,6 +190,7 @@ app.get('/about', (req, res) => {
       "@id": "https://pestcontrolnearme.co/#organization",
       "name": "PestControlNearMe",
       "url": "https://pestcontrolnearme.co",
+      "sameAs": SAME_AS,
       "logo": "https://pestcontrolnearme.co/images/logo.png",
       "description": "India's most trusted pest control company with 10+ years experience, 50,000+ satisfied customers, and 200+ certified technicians across 55+ cities.",
       "foundingDate": "2014",
@@ -624,6 +635,8 @@ app.get('/llms.txt', (req, res) => {
     '- [Service locations](' + site + '/locations): ' + locations.length + ' cities served',
     '- [About](' + site + '/about): Company background',
     '- [Contact](' + site + '/contact): Free inspection and quote',
+    '- [Facebook](' + SOCIAL_LINKS.facebook + '): Official Facebook page',
+    '- [Instagram](' + SOCIAL_LINKS.instagram + '): Official Instagram profile',
     '',
     '## Services',
     ...services.map(sv => '- [' + sv.name + '](' + site + '/services/' + sv.slug + '): ' + sv.shortDesc),
