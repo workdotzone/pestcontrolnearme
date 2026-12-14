@@ -1,0 +1,94 @@
+<%
+/* City-specific content: owner's real local details (if supplied), the city's pest season
+   calendar by climate zone, and the nearest other cities we serve. */
+var cityName = location.name;
+var zone = cityClimate(location.slug);
+var local = cityLocal[location.slug] || null;
+var toRad = function (d) { return d * Math.PI / 180; };
+var distKm = function (a, b) {
+  var dLat = toRad(b.lat - a.lat), dLng = toRad(b.lng - a.lng);
+  var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+};
+var nearby = locations.filter(function (l) { return l.slug !== location.slug; })
+  .map(function (l) { return { l: l, km: distKm(location, l) }; })
+  .filter(function (n) { return n.km <= 400; })   // only genuinely nearby cities
+  .sort(function (a, b) { return a.km - b.km; }).slice(0, 6);
+%>
+<% if (local) { %>
+<section class="section-pad city-local" aria-labelledby="city-local-title">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="section-tag">Local Service</p>
+      <h2 class="section-title" id="city-local-title">Our Pest Control Service in <%= cityName %></h2>
+      <% if (local.intro) { %><p class="section-desc"><%= local.intro %></p><% } %>
+    </div>
+    <div class="city-local-grid">
+      <% if (local.areas && local.areas.length) { %>
+      <div class="city-local-card">
+        <h3>Areas we cover in <%= cityName %></h3>
+        <ul class="city-area-list"><% local.areas.forEach(function (a) { %><li><%= a %></li><% }); %></ul>
+      </div>
+      <% } %>
+      <% if (local.commonProblems && local.commonProblems.length) { %>
+      <div class="city-local-card">
+        <h3>Common pest problems we see in <%= cityName %></h3>
+        <ul><% local.commonProblems.forEach(function (p) { %><li><%= p %></li><% }); %></ul>
+      </div>
+      <% } %>
+      <% if (local.responseTime || local.jobsCompleted) { %>
+      <div class="city-local-card">
+        <h3>Booking in <%= cityName %></h3>
+        <ul>
+          <% if (local.responseTime) { %><li><strong>Response time:</strong> <%= local.responseTime %></li><% } %>
+          <% if (local.jobsCompleted) { %><li><strong>Jobs completed:</strong> <%= local.jobsCompleted %></li><% } %>
+        </ul>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (zone) { %>
+<section class="section-pad bg-light city-seasons" aria-labelledby="city-seasons-title">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="section-tag">Pest Calendar</p>
+      <h2 class="section-title" id="city-seasons-title">When Is Pest Season in <%= cityName %>?</h2>
+      <p class="section-desc city-seasons-summary"><%= cityName %>, <%= location.state %> has <%= zone.climate %>.
+        Pest activity follows these seasons, so timing treatment correctly makes it more effective.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="season-table">
+        <caption class="sr-only">Typical pest activity by season in <%= cityName %></caption>
+        <thead><tr><th scope="col">Season</th><th scope="col">Months</th><th scope="col">What to expect in <%= cityName %></th></tr></thead>
+        <tbody>
+          <% zone.seasons.forEach(function (s) { %>
+          <tr><th scope="row"><%= s.name %></th><td><%= s.months %></td><td><%= s.pests %></td></tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+    <p class="season-note">General seasonal guidance for <%= cityName %>'s climate. Actual activity depends on your building and weather each year –
+      <a href="#contact-form">book a free inspection</a> for advice specific to your property.</p>
+  </div>
+</section>
+<% } %>
+
+<% if (nearby.length) { %>
+<section class="section-pad city-nearby" aria-labelledby="city-nearby-title">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="section-tag">Nearby Cities</p>
+      <h2 class="section-title" id="city-nearby-title">Also Serving Cities Near <%= cityName %></h2>
+    </div>
+    <ul class="nearby-list">
+      <% nearby.forEach(function (n) { %>
+      <li><a href="/pest-control-in/<%= n.l.slug %>">Pest control in <%= n.l.name %></a>
+        <span class="nearby-km">about <%= Math.round(n.km / 5) * 5 || Math.round(n.km) %> km from <%= cityName %></span></li>
+      <% }); %>
+    </ul>
+  </div>
+</section>
+<% } %>

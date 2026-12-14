@@ -7,6 +7,8 @@ const { Readable } = require('stream');
 const nodemailer = require('nodemailer');
 const services = require('./data/services');
 const locations = require('./data/locations');
+const cityClimate = require('./data/city-climate');
+const cityLocal = require('./data/city-local');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -80,6 +82,8 @@ app.use((req, res, next) => {
   res.locals.siteUpdated = SITE_UPDATED;
   res.locals.socialLinks = SOCIAL_LINKS;
   res.locals.sameAs = SAME_AS;
+  res.locals.cityClimate = cityClimate.forCity;
+  res.locals.cityLocal = cityLocal;
   // Let Vercel's edge cache HTML near Indian visitors; browsers always revalidate.
   if (req.method === 'GET' || req.method === 'HEAD') res.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
   next();

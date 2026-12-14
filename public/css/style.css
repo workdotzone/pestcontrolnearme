@@ -1503,3 +1503,21 @@ p:last-child { margin-bottom: 0; }
 .animate-delay-1 { animation-delay: .1s; }
 .animate-delay-2 { animation-delay: .2s; }
 .animate-delay-3 { animation-delay: .3s; }
+
+/* ── City-specific sections (pest seasons, nearby cities, local details) ── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.season-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
+.season-table th, .season-table td { padding: .9rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--gray-200, #e5e7eb); font-size: .95rem; }
+.season-table thead th { background: var(--primary); color: var(--white); font-weight: 600; }
+.season-table tbody th { white-space: nowrap; color: var(--gray-800, #1f2937); }
+.season-table td:nth-child(2) { white-space: nowrap; color: var(--gray-500, #6b7280); }
+.season-note { margin-top: 1rem; font-size: .9rem; color: var(--gray-500, #6b7280); text-align: center; }
+.nearby-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.nearby-list li { background: var(--white); border: 1px solid var(--gray-200, #e5e7eb); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+.nearby-list a { display: block; font-weight: 600; color: var(--primary); padding: .25rem 0; }
+.nearby-km { font-size: .85rem; color: var(--gray-500, #6b7280); }
+.city-local-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.city-local-card { background: var(--white); border: 1px solid var(--gray-200, #e5e7eb); border-radius: var(--radius-lg); padding: 1.5rem; }
+.city-local-card h3 { font-size: 1.1rem; margin-bottom: .75rem; }
+.city-local-card ul { padding-left: 1.1rem; margin: 0; }
+.city-area-list { columns: 2; }

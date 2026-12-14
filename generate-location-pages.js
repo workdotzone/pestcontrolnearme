@@ -134,6 +134,9 @@ locals.page = {
 <!-- About Section -->
 <%- include('../../partials/about-section') %>
 
+<!-- City-specific: local details, pest seasons, nearby cities -->
+<%- include('../../partials/city-local') %>
+
 <!-- Services in ${safeName} -->
 <section class="services-section section-pad bg-light" aria-label="Pest Control Services in ${safeName}">
   <div class="container">
