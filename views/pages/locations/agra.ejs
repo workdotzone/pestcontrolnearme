@@ -28,6 +28,8 @@ var locationFaqs = [
         { q: 'How long does a typical pest control treatment take in Agra?', a: 'Treatment duration depends on property size and pest type. Most residential cockroach/general pest treatments take 30-60 minutes. Termite and large-scale treatments may take longer. Our technician informs you of expected time before starting work.' },
         { q: 'Do I need to vacate my property during pest control treatment in Agra?', a: 'For most treatments in Agra, you do not need to leave your property. For certain special treatments like fumigation, we advise staying away for specified hours for safety. Our technician provides complete guidance.' }
       ];
+// City-specific FAQs first, then the most useful general ones
+locationFaqs = cityFaqs(locals.location).concat(locationFaqs.filter(function (f) { return !/#1 rated|neighborhoods and areas|How do I book|specialized commercial|How long does a typical/.test(f.q); }));
 
 locals.page = {
   title:       "Pest Control in Agra | Best Pest Management in Uttar Pradesh",
@@ -105,19 +107,7 @@ locals.page = {
     <div class="content-grid">
       <div class="content-main">
         <h2>Professional Pest Control in Agra, Uttar Pradesh</h2>
-        <p>Home to the Taj Mahal, Agra's heritage properties and hotels require premium pest control services to protect their prestige. PestControlNearMe is Agra's leading pest control service provider, delivering professional pest management solutions for residential homes, commercial businesses, industrial facilities, and healthcare institutions.</p>
-
-        <h3>Common Pest Problems Affecting Agra Residents</h3>
-        <p>Depending on the season and locality within Agra, residents deal with various pest infestations:</p>
-        <ul style="line-height: 2.2;">
-          <li><strong>Cockroaches:</strong> The most common household pest in Agra, thriving year-round in kitchens, food storage areas, and dark humid spaces. They spread diseases and contaminate food.</li>
-          <li><strong>Termites:</strong> Cause severe structural damage to buildings; monsoon season sees increased termite activity. Early detection is crucial to prevent expensive repairs.</li>
-          <li><strong>Mosquitoes:</strong> Disease vectors responsible for dengue, malaria, and other vector-borne illnesses, especially during and after monsoon (June-September).</li>
-          <li><strong>Rodents:</strong> Damage electrical wires, food supplies, and structures; more active during winter months when seeking warm shelter indoors.</li>
-          <li><strong>Bed Bugs:</strong> Increasingly common in hotels, residential units, and commercial spaces, causing itching and sleep disturbances.</li>
-          <li><strong>Ants and Flies:</strong> Contaminate food, spread bacteria, and create unhygienic conditions in kitchens and food preparation areas.</li>
-          <li><strong>Spiders and Other Pests:</strong> While mostly harmless, some species bite and cause concern, particularly for families with children.</li>
-        </ul>
+<%- include('../../partials/city-content') %>
 
         <h3>How to Book Pest Control Services in Agra</h3>
         <p>Booking professional pest control in Agra is quick, easy, and hassle-free. You can reach us through multiple convenient channels:</p>

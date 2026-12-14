@@ -1,0 +1,21 @@
+<%
+/* Unique, city-specific copy (data/city-content). Replaces the old template intro and pest list. */
+var cc = cityContent[location.slug];
+%>
+<% if (cc) { %>
+        <p class="city-intro"><%= cc.intro %></p>
+
+        <h3>Pest Problems Specific to <%= location.name %></h3>
+        <ul class="city-challenges">
+          <% cc.challenges.forEach(function (c) { %>
+          <li><strong><%= c[0] %>:</strong> <%= c[1] %></li>
+          <% }); %>
+        </ul>
+
+        <h3>Homes and Businesses in <%= location.name %></h3>
+        <p><%= cc.property %></p>
+        <% if (cc.advice) { %>
+        <h3>Practical Pest Prevention Advice for <%= location.name %></h3>
+        <p class="city-advice"><%= cc.advice %></p>
+        <% } %>
+<% } %>

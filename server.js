@@ -9,6 +9,22 @@ const services = require('./data/services');
 const locations = require('./data/locations');
 const cityClimate = require('./data/city-climate');
 const cityLocal = require('./data/city-local');
+const cityContent = require('./data/city-content');
+
+// Two FAQs per city built from that city's own content (data/city-content + data/city-climate)
+function cityFaqs(loc) {
+  const c = cityContent[loc.slug];
+  if (!c) return [];
+  const titles = c.challenges.map(x => x[0].charAt(0).toLowerCase() + x[0].slice(1));
+  const list = titles.slice(0, -1).join(', ') + ' and ' + titles[titles.length - 1];
+  const zone = cityClimate.forCity(loc.slug);
+  return [
+    { q: 'What are the most common pest problems in ' + loc.name + '?',
+      a: 'Common pest problems in ' + loc.name + ' include ' + list + '. ' + c.challenges[0][1] },
+    { q: 'When is the best time for pest control in ' + loc.name + '?',
+      a: (zone ? loc.name + ' has ' + zone.climate + '. ' : '') + c.advice }
+  ];
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -84,6 +100,8 @@ app.use((req, res, next) => {
   res.locals.sameAs = SAME_AS;
   res.locals.cityClimate = cityClimate.forCity;
   res.locals.cityLocal = cityLocal;
+  res.locals.cityContent = cityContent;
+  res.locals.cityFaqs = cityFaqs;
   // Let Vercel's edge cache HTML near Indian visitors; browsers always revalidate.
   if (req.method === 'GET' || req.method === 'HEAD') res.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
   next();
