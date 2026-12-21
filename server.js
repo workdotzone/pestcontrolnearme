@@ -30,7 +30,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Date the site content was last meaningfully updated (sitemap <lastmod> and WebPage dateModified)
-const SITE_UPDATED = '2026-12-14';
+const SITE_UPDATED = '2026-12-21';
 
 // Official social profiles – used in the footer and as schema.org "sameAs" entity links
 const SOCIAL_LINKS = {
@@ -134,8 +134,8 @@ app.get('/', (req, res) => {
     keywords: "pest control mumbai, pest control near me, best pest control service mumbai, cockroach control mumbai, termite control mumbai, mosquito control mumbai, rodent control mumbai, bed bug control mumbai",
     canonical: "https://pestcontrolnearme.co/",
     ogTitle: "Best Pest Control Services in Mumbai | PestControlNearMe",
-    ogDesc: "Mumbai's most trusted pest control company. Professional services for all pests. Same-day service & 3-month guarantee.",
-    heroTitle: "Mumbai's #1 Pest Control Service",
+    ogDesc: "Professional pest control in Mumbai for cockroaches, termites, mosquitoes, rodents and more. Same-day service & 3-month guarantee.",
+    heroTitle: "Pest Control Services in Mumbai",
     heroSubtitle: "Professional, Safe & Guaranteed Pest Elimination for Your Home & Business",
     heroLocation: "Mumbai",
     geoRegion: "IN-MH",
@@ -169,7 +169,7 @@ app.get('/', (req, res) => {
       ],
       "priceRange": "₹₹",
       "image": "https://pestcontrolnearme.co/images/logo.png",
-      "description": "Mumbai's most trusted pest control company offering professional pest management services for homes and businesses.",
+      "description": "Pest control company offering professional pest management services for homes and businesses.",
       "areaServed": {
         "@type": "Country",
         "name": "India"
@@ -214,7 +214,7 @@ app.get('/about', (req, res) => {
       "url": "https://pestcontrolnearme.co",
       "sameAs": SAME_AS,
       "logo": "https://pestcontrolnearme.co/images/logo.png",
-      "description": "India's most trusted pest control company with 10+ years experience, 50,000+ satisfied customers, and 200+ certified technicians across 55+ cities.",
+      "description": "Pest control company with 10+ years experience, 50,000+ satisfied customers, and 200+ certified technicians across 55+ cities.",
       "foundingDate": "2014",
       "foundingLocation": {
         "@type": "Place",

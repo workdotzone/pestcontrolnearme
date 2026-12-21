@@ -201,7 +201,6 @@ locals.page = {
             <li><span style="color: #ffd700; margin-right: 0.5rem;">💰</span> Competitive Prices Guaranteed</li>
             <li><span style="color: #ffd700; margin-right: 0.5rem;">📞</span> 24/7 Emergency Support</li>
             <li><span style="color: #ffd700; margin-right: 0.5rem;">✅</span> Government Certified Technicians</li>
-            <li><span style="color: #ffd700; margin-right: 0.5rem;">⭐</span> 4.9/5 Rating (300+ Reviews)</li>
           </ul>
         </div>
 
