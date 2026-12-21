@@ -28,7 +28,7 @@ locations.forEach(loc => {
     `Pest Control in ${loc.name} | Best Pest Management in ${loc.state}`,
     `Pest Control in ${loc.name} | Pest Management ${loc.state}`,
     `Pest Control in ${loc.name} | Same-Day Pest Management`,
-    `Pest Control in ${loc.name} | Certified Experts`
+    `Pest Control in ${loc.name} | Trained Experts`
   ].find(t => t.length <= 60);
   const metaDesc  = [
     `Pest control in ${loc.name}, ${loc.state} for cockroaches, termites, mosquitoes, rodents & bed bugs. Same-day service, free inspection, 3-month guarantee.`,
@@ -77,7 +77,7 @@ locals.page = {
   geoPlacename: "${safeName}",
   geoPosition: "${geoPosition}",
   heroTitle:   "Pest Control Services in ${safeName}",
-  heroSubtitle:"Professional pest management for homes \\u0026 businesses in ${safeName}, ${safeState}. Certified technicians, safe treatments, 3-month guarantee.",
+  heroSubtitle:"Professional pest management for homes \\u0026 businesses in ${safeName}, ${safeState}. Trained technicians, safe treatments, 3-month guarantee.",
   breadcrumbs: [
     { name: "Home",      url: "/" },
     { name: "Locations", url: "/locations" },
@@ -104,11 +104,11 @@ locals.page = {
     "@context": "https://schema.org",
     "@type":    "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "What is the best pest control company in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "PestControlNearMe is rated the #1 pest control company in ${safeName} with a 4.9-star rating, 200+ government-certified technicians, and an industry-leading 3-month service guarantee." } },
+      { "@type": "Question", "name": "What is the best pest control company in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "Choose a company that offers a free inspection, explains the products it will use and puts its guarantee in writing. PestControlNearMe offers all three in ${safeName}, with a 3-month service guarantee." } },
       { "@type": "Question", "name": "How much does professional pest control cost in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "Pest control prices in ${safeName} depend on the specific service type, property size, pest infestation severity, and treatment frequency. We provide transparent, competitive quotes. Contact us for a free inspection and customized quote." } },
       { "@type": "Question", "name": "Do you offer emergency pest control services in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, we provide same-day emergency pest control services in ${safeName}. Whether it\\'s termites, cockroaches, or bed bugs, call us immediately for urgent assistance available 24/7." } },
       { "@type": "Question", "name": "What areas of ${safeName} do you service?", "acceptedAnswer": { "@type": "Answer", "text": "We serve all residential areas, commercial complexes, industrial zones, hospitals, hotels, restaurants, and all establishments across ${safeName} and its suburbs with our network of trained technicians." } },
-      { "@type": "Question", "name": "Is your pest control service safe for families and pets in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely yes. All pest control treatments in ${safeName} use WHO-approved, government-certified, safe chemicals. Our technicians follow strict safety protocols to protect your family, children, and pets." } },
+      { "@type": "Question", "name": "Is your pest control service safe for families and pets in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely yes. All pest control treatments in ${safeName} use low-toxicity products. Our technicians follow strict safety protocols to protect your family, children, and pets." } },
       { "@type": "Question", "name": "What is your service guarantee in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "We offer an industry-leading 3-month service guarantee. If pests return within 3 months of treatment in ${safeName}, we will re-treat your property absolutely free of charge." } },
       { "@type": "Question", "name": "How quickly can I book pest control in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "You can book online, via WhatsApp, or by phone. Most appointments in ${safeName} are confirmed within 30 minutes, and same-day service is often available depending on technician availability." } }
     ]
@@ -123,11 +123,11 @@ locals.page = {
 <!-- Trust Bar -->
 <div class="trust-bar">
   <div class="container trust-bar-inner">
-    <div class="trust-item"><strong>✅</strong><span>Certified Experts</span></div>
+    <div class="trust-item"><strong>✅</strong><span>Trained Experts</span></div>
     <div class="trust-item"><strong>⚡</strong><span>Same-Day Service</span></div>
     <div class="trust-item"><strong>🛡️</strong><span>3-Month Guarantee</span></div>
-    <div class="trust-item"><strong>💰</strong><span>Best Prices</span></div>
-    <div class="trust-item"><strong>4.9 ★</strong><span>Highly Rated</span></div>
+    <div class="trust-item"><strong>💰</strong><span>Transparent Pricing</span></div>
+    <div class="trust-item"><strong>📋</strong><span>Free Inspection</span></div>
   </div>
 </div>
 
@@ -200,7 +200,6 @@ locals.page = {
             <li><span style="color: #ffd700; margin-right: 0.5rem;">🛡️</span> 3-Month Service Guarantee</li>
             <li><span style="color: #ffd700; margin-right: 0.5rem;">💰</span> Competitive Prices Guaranteed</li>
             <li><span style="color: #ffd700; margin-right: 0.5rem;">📞</span> 24/7 Emergency Support</li>
-            <li><span style="color: #ffd700; margin-right: 0.5rem;">✅</span> Government Certified Technicians</li>
           </ul>
         </div>
 
@@ -224,12 +223,11 @@ locals.page = {
       <p class="section-desc">Find answers to your pest control questions</p>
     </div>
     <div class="faq-wrapper">
-      <% var locationFaqs = [
-        { q: 'What is the #1 rated pest control company in ${loc.name}?', a: 'PestControlNearMe is consistently rated the #1 pest control company in ${loc.name} with a 4.9-star rating from 300+ verified customer reviews. Our commitment to quality service, safety, and customer satisfaction sets us apart from competitors.' },
+      <% var locationFaqs = [
         { q: 'How much does professional pest control cost in ${loc.name}?', a: 'Pest control costs in ${loc.name} vary based on service type, property size, and infestation severity. Cockroach control starts from affordable rates, while comprehensive treatments vary accordingly. We provide transparent quotes with zero hidden charges. Contact us for a free customized quote today.' },
-        { q: 'Can you provide same-day pest control service in ${loc.name}?', a: 'Yes! We offer same-day pest control in ${loc.name} for most pest problems. Call us immediately with your pest issue, and we often dispatch a certified technician on the same day. Emergency situations receive priority scheduling.' },
+        { q: 'Can you provide same-day pest control service in ${loc.name}?', a: 'Yes! We offer same-day pest control in ${loc.name} for most pest problems. Call us immediately with your pest issue, and we often send a technician on the same day. Emergency situations receive priority scheduling.' },
         { q: 'What neighborhoods and areas in ${loc.name} do you service?', a: 'We service all residential colonies, commercial complexes, industrial zones, hospitals, hotels, restaurants, offices, warehouses, and every area across ${loc.name} and surrounding suburbs. Our network covers the entire metropolitan area.' },
-        { q: 'Are your pest control treatments safe for children, elderly, and pets in ${loc.name}?', a: 'Absolutely yes. All treatments in ${loc.name} use WHO-approved, government-certified, safe chemicals. Our trained technicians follow strict safety protocols. We provide specific precautions and guidance for families with children and pets.' },
+        { q: 'Are your pest control treatments safe for children, elderly, and pets in ${loc.name}?', a: 'Absolutely yes. All treatments in ${loc.name} use low-toxicity products. Our trained technicians follow strict safety protocols. We provide specific precautions and guidance for families with children and pets.' },
         { q: 'What exactly does your 3-month service guarantee include?', a: 'Our 3-month guarantee is industry-leading. If pests return within 3 months of treatment in ${loc.name}, we will re-treat your property completely free, including all labor and materials. This covers all pest types in your service agreement.' },
         { q: 'How do I book pest control services in ${safeName}?', a: 'Call us, WhatsApp us, fill our online form, or email us. Appointments are typically confirmed within 30 minutes. Same-day service is frequently available depending on technician availability and service urgency.' },
         { q: 'Do you offer specialized commercial pest control in ${loc.name}?', a: 'Yes, we provide specialized commercial pest control for offices, restaurants, hotels, hospitals, schools, warehouses, factories, and all commercial establishments in ${loc.name} with customized service schedules.' },

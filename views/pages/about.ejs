@@ -29,20 +29,14 @@
       <div class="about-image-col">
         <div class="about-image-wrap">
           <img src="/images/about.jpg" alt="PestControlNearMe team" width="600" height="900" loading="lazy" decoding="async">
-          <div class="about-badge-float">
-            <div class="float-badge">
-              <span class="badge-num">2014</span>
-              <span class="badge-label">Founded in Mumbai</span>
-            </div>
-          </div>
         </div>
       </div>
       <div class="about-content-col">
         <p class="section-tag">Our Story</p>
-        <h2 class="section-title">10+ Years Protecting Indian Homes & Businesses</h2>
-        <p>PestControlNearMe was founded in 2014 in Mumbai by a team of entomologists and pest management professionals who believed that pest control should be scientific, safe, and customer-centric.</p>
-        <p>Starting with just 5 technicians serving Mumbai, we have grown to a team of 200+ certified professionals across 55+ cities in India. Our journey has been driven by one mission: <strong>providing every Indian home and business a safe, pest-free environment.</strong></p>
-        <p>Today, we serve homes and businesses across India and have helped over 50,000 satisfied customers across residential, commercial, and industrial sectors.</p>
+        <h2 class="section-title">Protecting Indian Homes &amp; Businesses from Pests</h2>
+        <p>PestControlNearMe provides pest control for homes, offices, restaurants, warehouses and other businesses, with service across 55+ cities in India. We believe pest control should be scientific, safe and clearly explained to every customer.</p>
+        <p>Every job starts with a free inspection to identify the pest, find where it is coming from and judge how serious the infestation is. We then recommend a treatment that fits your property, explain which products we will use and how to prepare, and back the work with a 3-month service guarantee.</p>
+        <p>Our mission is simple: <strong>to give every Indian home and business a safe, pest-free environment.</strong></p>
       </div>
     </div>
   </div>
@@ -64,7 +58,7 @@
       <div class="process-step">
         <div class="step-icon">👁️</div>
         <h3 class="step-title">Our Vision</h3>
-        <p class="step-desc">To become India's #1 pest control company by 2028, serving every city and town with world-class pest management services.</p>
+        <p class="step-desc">To make professional, safe and affordable pest control easy to book in every city and town in India.</p>
       </div>
       <div class="process-step">
         <div class="step-icon">💎</div>
@@ -75,56 +69,14 @@
   </div>
 </section>
 
-<!-- Timeline -->
-<section class="section-pad">
-  <div class="container">
-    <div class="section-header text-center">
-      <p class="section-tag">Our Journey</p>
-      <h2 class="section-title">From Mumbai Startup to Pan-India Brand</h2>
-    </div>
-    <div class="timeline" style="max-width:700px;margin:0 auto;">
-      <div class="timeline-item">
-        <p class="timeline-year">2014</p>
-        <h3 class="timeline-title">Founded in Mumbai</h3>
-        <p class="timeline-desc">Started with 5 technicians and a vision to revolutionize pest control in India.</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-year">2016</p>
-        <h3 class="timeline-title">Expanded to 5 Cities</h3>
-        <p class="timeline-desc">Expanded operations to Pune, Nashik, Nagpur, Thane, and Navi Mumbai.</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-year">2018</p>
-        <h3 class="timeline-title">ISO 9001:2015 Certification</h3>
-        <p class="timeline-desc">Achieved ISO certification, confirming our commitment to quality management systems.</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-year">2020</p>
-        <h3 class="timeline-title">20+ Cities Across India</h3>
-        <p class="timeline-desc">Crossed 20,000 satisfied customers and expanded to all major metros including Delhi, Bangalore, Hyderabad, and Chennai.</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-year">2023</p>
-        <h3 class="timeline-title">Award-Winning Service</h3>
-        <p class="timeline-desc">Recognized as "Best Pest Control Service Provider Maharashtra 2023" at the India Business Awards.</p>
-      </div>
-      <div class="timeline-item">
-        <p class="timeline-year">2026</p>
-        <h3 class="timeline-title">55+ Cities, 50,000+ Customers</h3>
-        <p class="timeline-desc">Now serving 55+ cities with 200+ certified technicians and a 4.9-star rating across all platforms.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Stats -->
 <div class="trust-bar">
   <div class="container trust-bar-inner">
-    <div class="trust-item"><strong>50,000+</strong><span>Customers Served</span></div>
-    <div class="trust-item"><strong>200+</strong><span>Certified Technicians</span></div>
     <div class="trust-item"><strong>55+</strong><span>Cities Covered</span></div>
-    <div class="trust-item"><strong>16</strong><span>Pest Services</span></div>
-    <div class="trust-item"><strong>4.9 ★</strong><span>Avg. Rating</span></div>
+    <div class="trust-item"><strong><%= services.length %></strong><span>Pest Services</span></div>
+    <div class="trust-item"><strong>Free</strong><span>Inspection</span></div>
+    <div class="trust-item"><strong>3-Month</strong><span>Service Guarantee</span></div>
+    <div class="trust-item"><strong>Same-Day</strong><span>Service Available</span></div>
   </div>
 </div>
 
@@ -132,8 +84,6 @@
 <% var ctaVariant = 'primary'; var ctaLocation = 'Mumbai'; %>
 <%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
-<!-- Reviews -->
-<%- include('../partials/reviews') %>
 
 <!-- Final CTA -->
 <% ctaVariant = 'secondary'; %>

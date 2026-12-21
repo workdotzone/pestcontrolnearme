@@ -6,11 +6,11 @@
 <!-- Trust Bar -->
 <div class="trust-bar">
   <div class="container trust-bar-inner">
-    <div class="trust-item"><strong>✅</strong><span>Certified Experts</span></div>
+    <div class="trust-item"><strong>✅</strong><span>Trained Experts</span></div>
     <div class="trust-item"><strong>⚡</strong><span>Same-Day Service</span></div>
     <div class="trust-item"><strong>🛡️</strong><span>3-Month Guarantee</span></div>
-    <div class="trust-item"><strong>💰</strong><span>Best Price Promise</span></div>
-    <div class="trust-item"><strong>4.9 ★</strong><span>Rated in <%= location.name %></span></div>
+    <div class="trust-item"><strong>💰</strong><span>Transparent Pricing</span></div>
+    <div class="trust-item"><strong>📋</strong><span>Free Inspection</span></div>
   </div>
 </div>
 
@@ -57,7 +57,7 @@
         <h2>Pest Control in <%= location.name %>, <%= location.state %></h2>
         <p><%= location.desc %></p>
         <p>PestControlNearMe provides professional pest management services across all areas of <%= location.name %>. 
-        Our team of certified technicians is well-acquainted with the pest pressures specific to <%= location.name %>'s climate, 
+        Our technicians are well-acquainted with the pest pressures specific to <%= location.name %>'s climate, 
         building types, and urban environment.</p>
 
         <h3>Why Pest Control is important in <%= location.name %>?</h3>
@@ -112,11 +112,11 @@
     </div>
     <div class="faq-wrapper">
       <% var locationFaqs = [
-        { q: 'What is the best pest control company in ' + location.name + '?', a: 'PestControlNearMe is rated the #1 pest control company in ' + location.name + ' with a 4.9-star rating, 200+ certified technicians, and a 3-month service guarantee.' },
+        { q: 'What is the best pest control company in ' + location.name + '?', a: 'Choose a company that offers a free inspection, explains the treatment and chemicals it will use, and puts its service guarantee in writing. PestControlNearMe offers all three in ' + location.name + ', with a 3-month service guarantee.' },
         { q: 'How much does pest control cost in ' + location.name + '?', a: 'Pest control costs in ' + location.name + ' depend on the type of service, property size, and severity of infestation. We offer transparent, competitive pricing with no hidden charges. Contact us for a free quote.' },
         { q: 'Do you provide same-day pest control service in ' + location.name + '?', a: 'Yes, we offer same-day pest control services in ' + location.name + ' for most treatments, subject to technician availability. Call us for emergency services.' },
         { q: 'Which areas in ' + location.name + ' do you cover?', a: 'We cover all areas across ' + location.name + ' and surrounding regions. Our technicians are strategically located across the city for fast response.' },
-        { q: 'Is your pest control service safe for kids and pets in ' + location.name + '?', a: 'Yes, all treatments done in ' + location.name + ' use WHO-approved, government-certified, low-toxicity products that are safe for families, children, and pets when applied by our professionals.' },
+        { q: 'Is your pest control service safe for kids and pets in ' + location.name + '?', a: 'Yes, all treatments done in ' + location.name + ' use low-toxicity products that are safe for families, children, and pets when applied by our professionals.' },
         { q: 'How do I book pest control in ' + location.name + '?', a: 'You can book pest control in ' + location.name + ' by calling us at ' + phone + ', sending a WhatsApp message, or filling our online contact form. We confirm appointments within 30 minutes.' }
       ]; %>
       <% locationFaqs.forEach(function(item, i) { %>
@@ -167,8 +167,6 @@
 <!-- Clients -->
 <%- include('../partials/clients') %>
 
-<!-- Reviews -->
-<%- include('../partials/reviews') %>
 
 <!-- Final CTA -->
 <% ctaVariant = 'primary'; %>

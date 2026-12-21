@@ -16,10 +16,10 @@ const services = [
       <li>Odourless and hassle-free treatment</li>
       <li>No need to vacate premises</li>
       <li>3-month service guarantee</li>
-      <li>Certified and trained pest control experts</li>
+      <li>Trained pest control experts</li>
     </ul>
     <h3>Our Cockroach Control Process</h3>
-    <p>Our certified technicians inspect every corner of your property to identify cockroach hotspots. We then apply targeted gel bait in cracks, crevices, under appliances, and in cabinets. The bait kills cockroaches within hours and continues working for months.</p>
+    <p>Our technicians inspect every corner of your property to identify cockroach hotspots. We then apply targeted gel bait in cracks, crevices, under appliances, and in cabinets. The bait kills cockroaches within hours and continues working for months.</p>
     <h3>Signs of Cockroach Infestation</h3>
     <ul>
       <li>Cockroach droppings in kitchen and bathroom</li>
@@ -59,7 +59,7 @@ const services = [
     faq: [
       { q: "What is the difference between pre-construction and post-construction termite treatment?", a: "Pre-construction treatment is done during building construction by treating soil and foundation. Post-construction treatment is done for existing buildings using drilling and injection methods." },
       { q: "How long does termite treatment last?", a: "Chemical termite treatment typically lasts 5–10 years. Bait station systems provide continuous monitoring and protection." },
-      { q: "Is termite treatment safe for my family?", a: "Yes, we use government-approved, low-toxicity termiticides that are safe when handled by our certified professionals." },
+      { q: "Is termite treatment safe for my family?", a: "Yes, we use low-toxicity termiticides applied by trained technicians, and we tell you how to prepare and when it is safe to return." },
       { q: "Do I need to vacate my home during termite treatment?", a: "For most treatments, you do not need to vacate. However, drilling and injection treatment may require you to stay away for 4–6 hours." },
       { q: "How do I know if I have termites?", a: "Signs include mud tubes on walls, hollow-sounding wood, discarded wings near windows, and damaged timber or furniture." }
     ]
@@ -250,7 +250,7 @@ const services = [
       { q: "How long does spider control treatment last?", a: "Our residual spray treatment remains effective for 2–3 months, providing long-lasting protection against spider re-infestation." },
       { q: "Why do I have so many spiders in my home?", a: "Spiders follow their prey (insects). High insect populations attract more spiders. We treat both the spiders and their food source." },
       { q: "Do you remove spider webs as part of the treatment?", a: "Yes, our technicians manually remove all visible webs and egg sacs before applying the treatment." },
-      { q: "Is spider control treatment safe for children?", a: "Yes, our treatments are safe when applied by certified professionals. We recommend keeping children away during application and for 2 hours after." }
+      { q: "Is spider control treatment safe for children?", a: "Yes, our treatments are safe when applied by our trained technicians. We recommend keeping children away during application and for 2 hours after." }
     ]
   },
   {
@@ -343,7 +343,7 @@ const services = [
     metaTitle: "Snake Control in Mumbai | Snake Removal Near Me",
     metaDesc: "Professional snake removal and control services in Mumbai. Expert handling of venomous & non-venomous snakes. Emergency same-day service. Call now!",
     keywords: "snake control mumbai, snake removal near me, snake pest control mumbai",
-    content: `<p>Encountering a snake on your property can be terrifying and potentially dangerous. Our trained and certified snake handlers provide safe snake removal, relocation, and exclusion services across Mumbai. We handle both venomous and non-venomous species.</p>
+    content: `<p>Encountering a snake on your property can be terrifying and potentially dangerous. Our trained snake handlers provide safe snake removal, relocation, and exclusion services across Mumbai. We handle both venomous and non-venomous species.</p>
     <h3>Our Snake Control Services</h3>
     <ul>
       <li>Emergency snake removal and relocation</li>
@@ -458,7 +458,7 @@ const services = [
     heroTitle: "Eco-Friendly Pest Control Services in Mumbai",
     heroSubtitle: "Green Pest Control – Safe for Family, Pets & Planet",
     metaTitle: "Eco-Friendly Pest Control in Mumbai | Green Pest Treatment",
-    metaDesc: "Professional eco-friendly pest control services in Mumbai. 100% safe, non-toxic treatments for homes with children & pets. WHO-approved green products.",
+    metaDesc: "Professional eco-friendly pest control services in Mumbai. 100% safe, non-toxic treatments for homes with children & pets. Low-toxicity green products.",
     keywords: "eco friendly pest control mumbai, green pest control mumbai, safe pest control near me",
     content: `<p>Our eco-friendly pest control services use 100% natural, non-toxic, and biodegradable products to eliminate pests without harming your family, pets, or the environment. Ideal for homes with children, elderly, or sensitive individuals.</p>
     <h3>Why Choose Eco-Friendly Pest Control?</h3>
@@ -467,7 +467,7 @@ const services = [
       <li>Safe for children, infants, and elderly</li>
       <li>Pet-safe formulations</li>
       <li>Biodegradable and environmentally responsible</li>
-      <li>WHO and CIB approved green products</li>
+          <li>Low-toxicity green products</li>
     </ul>
     <h3>Our Eco-Friendly Treatment Methods</h3>
     <ul>
@@ -483,7 +483,7 @@ const services = [
       { q: "Are eco-friendly treatments as effective as chemical treatments?", a: "Yes, modern eco-friendly formulations are highly effective. They may require slightly more frequent application but are completely safe and long-lasting." },
       { q: "Is eco-friendly pest control suitable for restaurants and food businesses?", a: "Absolutely. Our green treatments are FSSAI-compliant and safe for use in food handling areas, hotels, restaurants, and food processing units." },
       { q: "How long do eco-friendly treatments last?", a: "Eco-friendly treatments typically last 1–3 months depending on the pest and environment. We recommend quarterly maintenance for best results." },
-      { q: "Are your eco-friendly products certified?", a: "Yes, all our eco-friendly products are WHO-approved, CIB registered, and comply with Indian pesticide regulations." },
+      { q: "What products do you use for eco-friendly treatment?", a: "We use low-toxicity, plant-based and gel-bait products wherever they are effective, and explain exactly what we will use before treatment starts." },
       { q: "Can I stay at home during eco-friendly treatment?", a: "Yes, in most cases you can remain at home during eco-friendly treatment. Our technician will advise based on the specific treatment applied." }
     ]
   },
@@ -556,7 +556,7 @@ const services = [
     faq: [
       { q: "What is included in a general pest control AMC?", a: "Our AMC typically includes quarterly visits covering cockroaches, ants, mosquitoes, silverfish, spiders, and lizard control, with free re-treatment on call." },
       { q: "How often should general pest control be done?", a: "For homes, we recommend quarterly treatments. High-risk properties or businesses may require monthly service." },
-      { q: "Is general pest control safe for my elderly parents?", a: "Yes, we use low-toxicity, government-approved products. Elderly persons can stay at home during gel-based treatments." },
+      { q: "Is general pest control safe for my elderly parents?", a: "Yes, we use low-toxicity products. Elderly persons can stay at home during gel-based treatments." },
       { q: "Do you provide pest control for offices?", a: "Yes, we offer specialized office pest control programs that can be scheduled after business hours to minimize disruption." },
       { q: "What is the cost of general pest control in Mumbai?", a: "Prices vary based on property size and treatment type. Contact us for a customized quote – we offer competitive rates with best-in-class service." }
     ]

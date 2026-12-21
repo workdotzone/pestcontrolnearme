@@ -115,11 +115,11 @@ function getGenericFaqSchema(location) {
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "How much does pest control cost in " + loc + "?", "acceptedAnswer": { "@type": "Answer", "text": "Pest control costs in " + loc + " depend on the type of pest, property size, and treatment method. We offer transparent pricing with no hidden charges. Contact us for a free, customized quote." } },
-      { "@type": "Question", "name": "Is pest control safe for my family and pets?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, all our treatments use WHO-approved, government-certified chemicals that are safe for humans and pets when applied by our trained technicians. We follow strict safety protocols." } },
+      { "@type": "Question", "name": "Is pest control safe for my family and pets?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We use low-toxicity products and tell you in advance how to prepare, how long to keep children and pets away, and when it is safe to return. We follow strict safety protocols." } },
       { "@type": "Question", "name": "How long does a pest control treatment take?", "acceptedAnswer": { "@type": "Answer", "text": "Treatment duration varies by service type and property size. Most standard residential treatments take 30–90 minutes. Our technician will inform you beforehand." } },
       { "@type": "Question", "name": "Do you provide a service guarantee?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, we provide a 3-month service guarantee on all treatments. If pests return within the guarantee period, we will re-treat at no extra cost." } },
       { "@type": "Question", "name": "How often should I get pest control done?", "acceptedAnswer": { "@type": "Answer", "text": "For most homes, quarterly treatments are recommended. High-risk properties or those with severe infestations may benefit from monthly service." } },
-      { "@type": "Question", "name": "Are your technicians certified and trained?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. All our pest control technicians hold valid government-issued licenses and undergo regular training on the latest pest management techniques and safety protocols." } },
+      { "@type": "Question", "name": "Are your technicians trained?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our technicians are trained in pest identification, safe product handling and the treatment methods we use, and they follow set safety steps on every job." } },
       { "@type": "Question", "name": "Do you provide pest control for commercial properties?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, we offer specialized commercial pest control programs for offices, restaurants, hotels, hospitals, warehouses, and all types of commercial establishments." } },
       { "@type": "Question", "name": "Do I need to leave my home during treatment?", "acceptedAnswer": { "@type": "Answer", "text": "For most treatments, you do not need to vacate. However, for certain treatments like fumigation or fogging, we may request you stay away for a few hours." } }
     ]
@@ -198,13 +198,13 @@ app.get('/', (req, res) => {
 app.get('/about', (req, res) => {
   const page = {
     title: "About PestControlNearMe | Pest Control Company in Mumbai",
-    metaDesc: "Meet PestControlNearMe, a Mumbai-based pest management company with 10+ years of experience, certified technicians and service in 55+ Indian cities.",
+    metaDesc: "Meet PestControlNearMe, a Mumbai-based pest management company with trained technicians and service in 55+ Indian cities.",
     keywords: "about pest control company mumbai, pest control company history, PestControlNearMe about, pest control company india",
     canonical: "https://pestcontrolnearme.co/about",
     ogTitle: "About PestControlNearMe | India's Trusted Pest Control Company",
-    ogDesc: "10+ years of trusted pest management. 50,000+ customers served across 55+ cities. Learn our story.",
+    ogDesc: "Professional pest management for homes and businesses across 55+ cities in India. Learn how we work.",
     heroTitle: "About PestControlNearMe",
-    heroSubtitle: "10+ Years of Trusted Pest Management Excellence in Mumbai",
+    heroSubtitle: "Safe, professional pest management for homes and businesses",
     heroLocation: "Mumbai",
     schema: JSON.stringify({
       "@context": "https://schema.org",
@@ -214,8 +214,7 @@ app.get('/about', (req, res) => {
       "url": "https://pestcontrolnearme.co",
       "sameAs": SAME_AS,
       "logo": "https://pestcontrolnearme.co/images/logo.png",
-      "description": "Pest control company with 10+ years experience, 50,000+ satisfied customers, and 200+ certified technicians across 55+ cities.",
-      "foundingDate": "2014",
+      "description": "Professional pest control company serving homes and businesses across 55+ cities in India.",
       "foundingLocation": {
         "@type": "Place",
         "name": "Mumbai, Maharashtra, India"
@@ -228,7 +227,6 @@ app.get('/about', (req, res) => {
         "@type": "Country",
         "name": "India"
       },
-      "award": "Best Pest Control Service Provider Maharashtra 2023 - India Business Awards",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+91-9453394533",
