@@ -142,14 +142,14 @@ function getGenericFaqSchema(location) {
 // ── HOME ──
 app.get('/', (req, res) => {
   const page = {
-    title: "Best Pest Control Services in Mumbai | PestControlNearMe",
-    metaDesc: "Trusted pest control in Mumbai for cockroach, termite, mosquito, rodent & bed bug problems. Same-day service, free inspection and a 3-month guarantee.",
-    keywords: "pest control mumbai, pest control near me, best pest control service mumbai, cockroach control mumbai, termite control mumbai, mosquito control mumbai, rodent control mumbai, bed bug control mumbai",
+    title: "Pest Control Near Me – Mumbai & 55+ Cities | Free Inspection",
+    metaDesc: "Pest control in Mumbai for cockroach, termite, mosquito, rodent & bed bug problems. Same-day service, free inspection and a 3-month guarantee.",
+    keywords: "pest control mumbai, pest control near me, cockroach control mumbai, termite control mumbai, mosquito control mumbai, rodent control mumbai, bed bug control mumbai",
     canonical: "https://pestcontrolnearme.co/",
-    ogTitle: "Best Pest Control Services in Mumbai | PestControlNearMe",
+    ogTitle: "Pest Control Near Me – Mumbai & 55+ Cities | Free Inspection",
     ogDesc: "Professional pest control in Mumbai for cockroaches, termites, mosquitoes, rodents and more. Same-day service & 3-month guarantee.",
-    heroTitle: "Pest Control Services in Mumbai",
-    heroSubtitle: "Professional, Safe & Guaranteed Pest Elimination for Your Home & Business",
+    heroTitle: "Pest Control Services in Mumbai & Across India",
+    heroSubtitle: "Inspection-led treatment for cockroaches, termites, mosquitoes, rodents & more – for homes and businesses",
     heroLocation: "Mumbai",
     geoRegion: "IN-MH",
     geoPlacename: "Mumbai",
@@ -257,7 +257,7 @@ app.get('/about', (req, res) => {
 app.get('/contact', (req, res) => {
   const page = {
     title: "Contact Pest Control Mumbai | Free Inspection & Quote",
-    metaDesc: "Contact PestControlNearMe in Mumbai for free inspection and instant quote. Call +91 94533 94533 or fill our online form. Same-day response guaranteed!",
+    metaDesc: "Contact PestControlNearMe in Mumbai for free inspection and instant quote. Call +91 94533 94533 or fill our online form. Same-day service available.",
     keywords: "contact pest control mumbai, pest control phone number mumbai, pest control quote mumbai, free pest inspection mumbai",
     canonical: "https://pestcontrolnearme.co/contact",
     ogTitle: "Contact PestControlNearMe | Free Inspection & Instant Quote",

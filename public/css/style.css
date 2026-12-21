@@ -18,9 +18,9 @@
   --sky-900: #0c4a6e;
 
   /* Brand */
-  --primary:        #0ea5e9;
-  --primary-dark:   #0284c7;
-  --primary-darker: #0369a1;
+  --primary:        #0369a1;
+  --primary-dark:   #075985;
+  --primary-darker: #0c4a6e;
   --primary-light:  #e0f2fe;
   --secondary:      #0c4a6e;
 
@@ -1529,3 +1529,20 @@ p:last-child { margin-bottom: 0; }
 .guide-steps li { margin-bottom: .5rem; }
 .service-intro { font-size: 1.05rem; }
 .contact-steps { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+/* Accessible contrast (WCAG AA): darker brand shades behind white text */
+.btn-primary, .float-badge, .res-com-badge { background: var(--sky-700); border-color: var(--sky-700); }
+.btn-primary:hover { background: var(--sky-800); border-color: var(--sky-800); }
+.btn-outline { color: var(--sky-700); border-color: var(--sky-700); }
+.btn-outline:hover { background: var(--sky-700); }
+.btn-white, .btn-outline-white:hover { color: var(--sky-700); }
+.btn-whatsapp { background: #15803d; border-color: #15803d; }
+.btn-whatsapp:hover { background: #166534; border-color: #166534; }
+.res-com-badge--biz { background: #047857; }
+.form-disclaimer { color: var(--gray-600); }
+.season-note a { color: var(--sky-700); text-decoration: underline; }
+.season-table thead th { background: var(--sky-700); }
+.season-table td a, .content-main a:not(.btn), .faq-answer a { color: var(--sky-700); }
+.map-info-item p { color: var(--gray-600); }
+.map-info-item a { color: var(--sky-700); }
+.footer-hours { opacity: .85; }

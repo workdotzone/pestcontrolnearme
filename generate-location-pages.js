@@ -25,7 +25,7 @@ const routeLines = []; // will print routes to paste into server.js
 locations.forEach(loc => {
   // Keep titles <= 60 and descriptions <= 160 characters so they are not truncated in search results
   const metaTitle = [
-    `Pest Control in ${loc.name} | Best Pest Management in ${loc.state}`,
+    (`Pest Control in ${loc.name}, ${loc.state} | Free Inspection`.length <= 60 ? `Pest Control in ${loc.name}, ${loc.state} | Free Inspection` : `Pest Control in ${loc.name} | Free Inspection`),
     `Pest Control in ${loc.name} | Pest Management ${loc.state}`,
     `Pest Control in ${loc.name} | Same-Day Pest Management`,
     `Pest Control in ${loc.name} | Trained Experts`
@@ -70,7 +70,7 @@ locals.location = {
 locals.page = {
   title:       "${escapeForJS(metaTitle)}",
   metaDesc:    "${escapeForJS(metaDesc)}",
-  keywords:    "pest control ${safeName}, pest management ${safeName}, cockroach control ${safeName}, termite control ${safeName}, mosquito control ${safeName}, rodent control ${safeName}, best pest control company ${safeName}",
+  keywords:    "pest control ${safeName}, pest management ${safeName}, cockroach control ${safeName}, termite control ${safeName}, mosquito control ${safeName}, rodent control ${safeName}",
   canonical:   siteUrl + "/pest-control-in/${loc.slug}",
   ogImage:     siteUrl + "/images/og-image.jpg",
   geoRegion:   "${geoRegion}",
