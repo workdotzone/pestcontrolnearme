@@ -1,0 +1,23 @@
+<%
+/* In-depth, service-specific guide (data/service-guides). */
+var g = service.guide;
+%>
+<% g.overview.forEach(function (p, i) { %><p<%- i === 0 ? ' class="service-intro"' : '' %>><%= p %></p>
+<% }); %>
+<h3>Signs You Need <%= service.name %></h3>
+<ul class="guide-list"><% g.signs.forEach(function (s) { %><li><%= s %></li><% }); %></ul>
+
+<h3>Why It Matters</h3>
+<p><%= g.risks %></p>
+
+<h3>How Our <%= service.name %> Treatment Works</h3>
+<ol class="guide-steps"><% g.process.forEach(function (s) { %><li><strong><%= s[0] %>:</strong> <%= s[1] %></li><% }); %></ol>
+
+<h3>How to Prepare</h3>
+<ul class="guide-list"><% g.prepare.forEach(function (s) { %><li><%= s %></li><% }); %></ul>
+
+<h3>After the Treatment</h3>
+<p><%= g.after %></p>
+
+<h3>Prevention Tips</h3>
+<ul class="guide-list"><% g.prevention.forEach(function (s) { %><li><%= s %></li><% }); %></ul>

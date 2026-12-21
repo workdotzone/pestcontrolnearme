@@ -20,7 +20,7 @@
     <div class="content-grid">
       <div class="content-main rich-content">
         <h2>Professional <%= service.name %> Services in Mumbai</h2>
-        <%- service.content %>
+        <% if (service.guide) { %><%- include('../partials/service-guide') %><% } else { %><%- service.content %><% } %>
 
         <!-- Related Services -->
         <h3>Other Pest Control Services We Offer</h3>
@@ -77,10 +77,6 @@
 <!-- Location section for this service -->
 <%- include('../partials/location-section') %>
 
-<!-- CTA -->
-<% ctaVariant = 'secondary'; %>
-<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
-
 <!-- FAQ Section with service-specific FAQs -->
 <section class="faq-section section-pad" aria-label="Frequently Asked Questions">
   <div class="container">
@@ -106,14 +102,6 @@
 
 <!-- Google Map -->
 <%- include('../partials/google-map') %>
-
-<!-- CTA -->
-<% ctaVariant = 'tertiary'; %>
-<%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
-
-<!-- Clients -->
-<%- include('../partials/clients') %>
-
 
 <!-- Final CTA -->
 <% ctaVariant = 'primary'; %>

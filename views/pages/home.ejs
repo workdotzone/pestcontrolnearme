@@ -71,6 +71,28 @@
   </div>
 </section>
 
+<!-- Pest identification guide (unique to home) -->
+<section class="section-pad bg-light" aria-labelledby="identify-title">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="section-tag">Pest Identification</p>
+      <h2 class="section-title" id="identify-title">Which Pest Do You Have?</h2>
+      <p class="section-desc">Match what you are seeing at home to the most likely pest, then open the treatment guide for details.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="season-table">
+        <thead><tr><th scope="col">What you notice</th><th scope="col">Likely pest</th><th scope="col">Treatment guide</th></tr></thead>
+        <tbody>
+          <% pageContent.identify.forEach(function (r) { %>
+          <tr><td><%= r[0] %></td><th scope="row"><%= r[1] %></th><td><a href="/services/<%= r[2] %>"><%= services.find(function (s) { return s.slug === r[2]; }).name %></a></td></tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+    <p class="season-note">Not sure? Send a photo on WhatsApp or <a href="#contact-form">book a free inspection</a> and we will identify it for you.</p>
+  </div>
+</section>
+
 <!-- Content Section -->
 <% var contentHtml = null; %>
 <%- include('../partials/content-section') %>

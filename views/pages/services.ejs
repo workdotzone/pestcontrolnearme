@@ -65,6 +65,28 @@
   </div>
 </section>
 
+<!-- Treatment comparison (unique to services hub) -->
+<section class="section-pad" aria-labelledby="compare-title">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="section-tag">Compare Treatments</p>
+      <h2 class="section-title" id="compare-title">How the Main Treatments Compare</h2>
+      <p class="section-desc">Different pests need different methods and a different number of visits. This overview shows what to expect before you book.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="season-table">
+        <thead><tr><th scope="col">Pest</th><th scope="col">Usual method</th><th scope="col">Typical visits</th></tr></thead>
+        <tbody>
+          <% pageContent.treatments.forEach(function (r) { %>
+          <tr><th scope="row"><a href="/services/<%= r[3] %>"><%= r[0] %></a></th><td><%= r[1] %></td><td><%= r[2] %></td></tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+    <p class="season-note">Visits are a general guide; the exact plan depends on the inspection and how severe the problem is.</p>
+  </div>
+</section>
+
 <!-- How We Work -->
 <section class="process-section section-pad bg-light">
   <div class="container">
@@ -86,7 +108,7 @@
 <%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
 <!-- FAQ -->
-<%- include('../partials/faq-section') %>
+<%- include('../partials/faq-section', { faqs: pageContent.faqs.services }) %>
 
 
 <!-- Final CTA -->

@@ -6,6 +6,17 @@ const { SitemapStream, streamToPromise } = require('sitemap');
 const { Readable } = require('stream');
 const nodemailer = require('nodemailer');
 const services = require('./data/services');
+// Attach the in-depth guide to each service and put its FAQs first (visible FAQs = FAQPage markup)
+const serviceGuides = require('./data/service-guides');
+const pageContent = require('./data/page-content');
+const faqSchemaFrom = list => JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+for (const svc of services) {
+  const g = serviceGuides[svc.slug];
+  if (!g) continue;
+  svc.guide = g;
+  const seen = new Set(g.faqs.map(f => f.q.toLowerCase()));
+  svc.faq = g.faqs.concat((svc.faq || []).filter(f => !seen.has(f.q.toLowerCase())));
+}
 const locations = require('./data/locations');
 const cityClimate = require('./data/city-climate');
 const cityLocal = require('./data/city-local');
@@ -102,6 +113,8 @@ app.use((req, res, next) => {
   res.locals.cityLocal = cityLocal;
   res.locals.cityContent = cityContent;
   res.locals.cityFaqs = cityFaqs;
+  res.locals.pageContent = pageContent;
+  res.locals.cityZones = cityClimate.zones;
   // Let Vercel's edge cache HTML near Indian visitors; browsers always revalidate.
   if (req.method === 'GET' || req.method === 'HEAD') res.set('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
   next();
@@ -118,10 +131,10 @@ function getGenericFaqSchema(location) {
       { "@type": "Question", "name": "Is pest control safe for my family and pets?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We use low-toxicity products and tell you in advance how to prepare, how long to keep children and pets away, and when it is safe to return. We follow strict safety protocols." } },
       { "@type": "Question", "name": "How long does a pest control treatment take?", "acceptedAnswer": { "@type": "Answer", "text": "Treatment duration varies by service type and property size. Most standard residential treatments take 30–90 minutes. Our technician will inform you beforehand." } },
       { "@type": "Question", "name": "Do you provide a service guarantee?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, we provide a 3-month service guarantee on all treatments. If pests return within the guarantee period, we will re-treat at no extra cost." } },
+      { "@type": "Question", "name": "Do I need to leave my home during treatment?", "acceptedAnswer": { "@type": "Answer", "text": "For most treatments, you do not need to vacate. However, for certain treatments like fumigation or fogging, we may request you stay away for a few hours." } },
       { "@type": "Question", "name": "How often should I get pest control done?", "acceptedAnswer": { "@type": "Answer", "text": "For most homes, quarterly treatments are recommended. High-risk properties or those with severe infestations may benefit from monthly service." } },
       { "@type": "Question", "name": "Are your technicians trained?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our technicians are trained in pest identification, safe product handling and the treatment methods we use, and they follow set safety steps on every job." } },
-      { "@type": "Question", "name": "Do you provide pest control for commercial properties?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, we offer specialized commercial pest control programs for offices, restaurants, hotels, hospitals, warehouses, and all types of commercial establishments." } },
-      { "@type": "Question", "name": "Do I need to leave my home during treatment?", "acceptedAnswer": { "@type": "Answer", "text": "For most treatments, you do not need to vacate. However, for certain treatments like fumigation or fogging, we may request you stay away for a few hours." } }
+      { "@type": "Question", "name": "Do you provide pest control for commercial properties?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, we offer specialized commercial pest control programs for offices, restaurants, hotels, hospitals, warehouses, and all types of commercial establishments." } }
     ]
   });
 }
@@ -282,7 +295,7 @@ app.get('/contact', (req, res) => {
         "availableLanguage": ["English", "Hindi"]
       }
     }),
-    faqSchema: getGenericFaqSchema('Mumbai'),
+    faqSchema: faqSchemaFrom(pageContent.faqs.contact),
     breadcrumbs: [{ name: "Home", url: "/" }, { name: "Contact", url: "/contact" }]
   };
   res.render('pages/contact', { page, query: req.query });
@@ -381,7 +394,7 @@ app.get('/services', (req, res) => {
         "url": "https://pestcontrolnearme.co/services/" + s.slug
       }))
     }),
-    faqSchema: getGenericFaqSchema('Mumbai'),
+    faqSchema: faqSchemaFrom(pageContent.faqs.services),
     breadcrumbs: [{ name: "Home", url: "/" }, { name: "Services", url: "/services" }]
   };
   res.render('pages/services', { page });
@@ -507,6 +520,7 @@ app.get('/pest-control-in/mira-road', (req, res) => res.render('pages/locations/
 // ── ALL LOCATIONS PAGE ──
 app.get('/locations', (req, res) => {
   const page = {
+    faqSchema: faqSchemaFrom(pageContent.faqs.locations),
     title: "Pest Control Services in 55+ Indian Cities | Locations",
     metaDesc: "PestControlNearMe provides professional pest control services across 55+ cities in India. Find expert pest control near you today! Same-day service available.",
     keywords: "pest control near me india, pest control all cities india, pest control services india, pest control company india",

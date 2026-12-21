@@ -51,6 +51,27 @@
 <% var ctaVariant = 'primary'; var ctaLocation = 'India'; %>
 <%- include('../partials/cta', { ctaVariant: (typeof ctaVariant !== 'undefined' ? ctaVariant : 'primary'), ctaLocation: (typeof ctaLocation !== 'undefined' ? ctaLocation : null) }) %>
 
+<!-- Pest seasons by region (unique to locations hub) -->
+<section class="section-pad" aria-labelledby="regions-title">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="section-tag">Regional Guide</p>
+      <h2 class="section-title" id="regions-title">How Pest Seasons Differ Across India</h2>
+      <p class="section-desc">India's climate zones have different rainy seasons, so the best time for pest control is not the same everywhere.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="season-table">
+        <thead><tr><th scope="col">Cities</th><th scope="col">Climate</th><th scope="col">Wettest season</th></tr></thead>
+        <tbody>
+          <% Object.values(cityZones).forEach(function (z) { var wet = z.seasons.find(function (s) { return /monsoon|rains/i.test(s.name); }); %>
+          <tr><td><% z.cities.forEach(function (slug, i) { var c = locations.find(function (l) { return l.slug === slug; }); %><a href="/pest-control-in/<%= slug %>"><%= c.name %></a><%= i < z.cities.length - 1 ? ', ' : '' %><% }); %></td><td><%= z.climate.charAt(0).toUpperCase() + z.climate.slice(1) %></td><td><%= wet ? wet.months : '' %></td></tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <!-- Location Content -->
 <section class="section-pad bg-light">
   <div class="container">
@@ -83,7 +104,7 @@
 </section>
 
 <!-- FAQ -->
-<%- include('../partials/faq-section') %>
+<%- include('../partials/faq-section', { faqs: pageContent.faqs.locations }) %>
 
 <!-- Final CTA -->
 <% ctaVariant = 'secondary'; %>

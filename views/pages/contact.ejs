@@ -98,11 +98,28 @@
   </div>
 </section>
 
+<!-- What happens next (unique to contact) -->
+<section class="section-pad bg-light" aria-labelledby="next-title">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="section-tag">After You Contact Us</p>
+      <h2 class="section-title" id="next-title">What Happens Next</h2>
+    </div>
+    <ol class="guide-steps contact-steps">
+      <% pageContent.contactSteps.forEach(function (s) { %><li><strong><%= s[0] %>:</strong> <%= s[1] %></li><% }); %>
+    </ol>
+    <h3 class="text-center" style="margin-top:2rem;">Helpful Details to Share When You Book</h3>
+    <ul class="guide-list contact-steps">
+      <% pageContent.contactTips.forEach(function (t) { %><li><%= t %></li><% }); %>
+    </ul>
+  </div>
+</section>
+
 <!-- Map -->
 <%- include('../partials/google-map') %>
 
 <!-- FAQ -->
-<%- include('../partials/faq-section') %>
+<%- include('../partials/faq-section', { faqs: pageContent.faqs.contact }) %>
 
 <!-- CTA -->
 <% var ctaVariant = 'primary'; var ctaLocation = 'Mumbai'; %>

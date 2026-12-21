@@ -69,6 +69,19 @@
   </div>
 </section>
 
+<!-- How we work (unique to about) -->
+<section class="section-pad" aria-labelledby="principles-title">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="section-tag">Our Approach</p>
+      <h2 class="section-title" id="principles-title">How We Work</h2>
+    </div>
+    <ol class="guide-steps contact-steps">
+      <% pageContent.principles.forEach(function (s) { %><li><strong><%= s[0] %>:</strong> <%= s[1] %></li><% }); %>
+    </ol>
+  </div>
+</section>
+
 <!-- Stats -->
 <div class="trust-bar">
   <div class="container trust-bar-inner">

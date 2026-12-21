@@ -198,7 +198,7 @@ locals.page = {
             <li><span style="color: #ffd700; margin-right: 0.5rem;">👥</span> Population: ${escapeForJS(loc.population)}</li>
             <li><span style="color: #ffd700; margin-right: 0.5rem;">⚡</span> Same-Day Service Available</li>
             <li><span style="color: #ffd700; margin-right: 0.5rem;">🛡️</span> 3-Month Service Guarantee</li>
-            <li><span style="color: #ffd700; margin-right: 0.5rem;">💰</span> Competitive Prices Guaranteed</li>
+            <li><span style="color: #ffd700; margin-right: 0.5rem;">💰</span> Transparent, Upfront Pricing</li>
             <li><span style="color: #ffd700; margin-right: 0.5rem;">📞</span> 24/7 Emergency Support</li>
           </ul>
         </div>
@@ -223,7 +223,7 @@ locals.page = {
       <p class="section-desc">Find answers to your pest control questions</p>
     </div>
     <div class="faq-wrapper">
-      <% var locationFaqs = [
+      <% var locationFaqs = [
         { q: 'How much does professional pest control cost in ${loc.name}?', a: 'Pest control costs in ${loc.name} vary based on service type, property size, and infestation severity. Cockroach control starts from affordable rates, while comprehensive treatments vary accordingly. We provide transparent quotes with zero hidden charges. Contact us for a free customized quote today.' },
         { q: 'Can you provide same-day pest control service in ${loc.name}?', a: 'Yes! We offer same-day pest control in ${loc.name} for most pest problems. Call us immediately with your pest issue, and we often send a technician on the same day. Emergency situations receive priority scheduling.' },
         { q: 'What neighborhoods and areas in ${loc.name} do you service?', a: 'We service all residential colonies, commercial complexes, industrial zones, hospitals, hotels, restaurants, offices, warehouses, and every area across ${loc.name} and surrounding suburbs. Our network covers the entire metropolitan area.' },

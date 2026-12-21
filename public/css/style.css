@@ -1524,3 +1524,8 @@ p:last-child { margin-bottom: 0; }
 .service-link-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .75rem; }
 .service-link-list a { display: block; background: var(--white); border: 1px solid var(--gray-200, #e5e7eb); border-radius: var(--radius-lg); padding: .85rem 1rem; font-weight: 600; color: var(--gray-800, #1f2937); transition: border-color .2s, color .2s; }
 .service-link-list a:hover, .service-link-list a:focus-visible { border-color: var(--primary); color: var(--primary); }
+/* Service guides */
+.guide-list, .guide-steps { padding-left: 1.25rem; margin: .5rem 0 1.25rem; line-height: 1.8; }
+.guide-steps li { margin-bottom: .5rem; }
+.service-intro { font-size: 1.05rem; }
+.contact-steps { max-width: 760px; margin-left: auto; margin-right: auto; }
