@@ -56,7 +56,7 @@ var nearby = locations.filter(function (l) { return l.slug !== location.slug; })
     <div class="section-header text-center">
       <p class="section-tag">Pest Calendar</p>
       <h2 class="section-title" id="city-seasons-title">When Is Pest Season in <%= cityName %>?</h2>
-      <p class="section-desc city-seasons-summary"><%= cityName %>, <%= location.state %> has <%= zone.climate %>.
+      <p class="section-desc city-seasons-summary"><%= location.state.includes(cityName) ? location.state : cityName + ', ' + location.state %> has <%= zone.climate %>.
         Pest activity follows these seasons, so timing treatment correctly makes it more effective.</p>
     </div>
     <div class="table-scroll">

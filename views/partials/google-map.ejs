@@ -14,7 +14,7 @@
           <span class="map-info-icon">📍</span>
           <div>
             <strong>Service Area</strong>
-            <p><%= typeof location !== 'undefined' && location ? location.name + ', ' + location.state : 'Mumbai, Maharashtra' %></p>
+            <p><%= typeof location !== 'undefined' && location ? (location.state.includes(location.name) ? location.state : location.name + ', ' + location.state) : 'Mumbai, Maharashtra' %></p>
           </div>
         </div>
         <div class="map-info-item">
