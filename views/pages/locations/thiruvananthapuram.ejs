@@ -21,7 +21,7 @@ var locationFaqs = [
         { q: 'Can you provide same-day pest control service in Thiruvananthapuram?', a: 'Yes! We offer same-day pest control in Thiruvananthapuram for most pest problems. Call us immediately with your pest issue, and we often send a technician on the same day. Emergency situations receive priority scheduling.' },
         { q: 'What neighborhoods and areas in Thiruvananthapuram do you service?', a: 'We service all residential colonies, commercial complexes, industrial zones, hospitals, hotels, restaurants, offices, warehouses, and every area across Thiruvananthapuram and surrounding suburbs. Our network covers the entire metropolitan area.' },
         { q: 'Are your pest control treatments safe for children, elderly, and pets in Thiruvananthapuram?', a: 'Absolutely yes. All treatments in Thiruvananthapuram use low-toxicity products. Our trained technicians follow strict safety protocols. We provide specific precautions and guidance for families with children and pets.' },
-        { q: 'What exactly does your 3-month service guarantee include?', a: 'Our 3-month guarantee is industry-leading. If pests return within 3 months of treatment in Thiruvananthapuram, we will re-treat your property completely free, including all labor and materials. This covers all pest types in your service agreement.' },
+        { q: 'What exactly does your 3-month service guarantee include?', a: 'If pests return within 3 months of treatment in Thiruvananthapuram, we will re-treat your property completely free, including all labor and materials. This covers all pest types in your service agreement.' },
         { q: 'How do I book pest control services in Thiruvananthapuram?', a: 'Call us, WhatsApp us, fill our online form, or email us. Appointments are typically confirmed within 30 minutes. Same-day service is frequently available depending on technician availability and service urgency.' },
         { q: 'Do you offer specialized commercial pest control in Thiruvananthapuram?', a: 'Yes, we provide specialized commercial pest control for offices, restaurants, hotels, hospitals, schools, warehouses, factories, and all commercial establishments in Thiruvananthapuram with customized service schedules.' },
         { q: 'How long does a typical pest control treatment take in Thiruvananthapuram?', a: 'Treatment duration depends on property size and pest type. Most residential cockroach/general pest treatments take 30-60 minutes. Termite and large-scale treatments may take longer. Our technician informs you of expected time before starting work.' },
@@ -31,15 +31,15 @@ var locationFaqs = [
 locationFaqs = cityFaqs(locals.location).concat(locationFaqs.filter(function (f) { return !/#1 rated|neighborhoods and areas|How do I book|specialized commercial|How long does a typical/.test(f.q); }));
 
 locals.page = {
-  title:       "Pest Control in Thiruvananthapuram, Kerala | Free Inspection",
-  metaDesc:    "Pest control in Thiruvananthapuram, Kerala for cockroaches, termites, mosquitoes, rodents & bed bugs. Same-day service, free inspection, 3-month guarantee.",
+  title:       "Pest Control in Thiruvananthapuram (Trivandrum), Kerala",
+  metaDesc:    "Pest control in Thiruvananthapuram (Trivandrum) for cockroaches, termites, mosquitoes, rodents & bed bugs. Free inspection, 3-month guarantee.",
   keywords:    "pest control Thiruvananthapuram, pest management Thiruvananthapuram, cockroach control Thiruvananthapuram, termite control Thiruvananthapuram, mosquito control Thiruvananthapuram, rodent control Thiruvananthapuram",
   canonical:   siteUrl + "/pest-control-in/thiruvananthapuram",
   ogImage:     siteUrl + "/images/og-image.jpg",
   geoRegion:   "IN-KL",
   geoPlacename: "Thiruvananthapuram",
   geoPosition: "8.5241,76.9366",
-  heroTitle:   "Pest Control Services in Thiruvananthapuram",
+  heroTitle:   "Pest Control Services in Thiruvananthapuram (Trivandrum)",
   heroSubtitle:"Professional pest management for homes \u0026 businesses in Thiruvananthapuram, Kerala. Trained technicians, safe treatments, 3-month guarantee.",
   breadcrumbs: [
     { name: "Home",      url: "/" },
@@ -48,20 +48,14 @@ locals.page = {
   ],
   schema: {
     "@context":    "https://schema.org",
-    "@type":       "LocalBusiness",
-    "name":        siteName + " – Thiruvananthapuram",
+    "@type":       "Service",
+    "serviceType": "Pest control",
+    "name":        "Pest Control in Thiruvananthapuram",
     "description": "Pest control in Thiruvananthapuram, Kerala for cockroaches, termites, mosquitoes, rodents & bed bugs. Same-day service, free inspection, 3-month guarantee.",
     "url":         siteUrl + "/pest-control-in/thiruvananthapuram",
-    "telephone":   phone,
-    "address": {
-      "@type":           "PostalAddress",
-      "addressLocality": "Thiruvananthapuram",
-      "addressRegion":   "Kerala",
-      "addressCountry":  "IN"
-    },
-    "geo": { "@type": "GeoCoordinates", "latitude": 8.5241, "longitude": 76.9366 },
+    "areaServed":  { "@type": "City", "name": "Thiruvananthapuram", "alternateName": "Trivandrum", "containedInPlace": { "@type": "AdministrativeArea", "name": "Kerala" } },
     "image":       siteUrl + "/images/logo.png",
-    "parentOrganization": { "@id": siteUrl + "/#organization" }
+    "provider": { "@id": siteUrl + "/#organization" }
   },
   faqSchema: {
     "@context": "https://schema.org",

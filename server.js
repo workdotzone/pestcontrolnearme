@@ -41,7 +41,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Date the site content was last meaningfully updated (sitemap <lastmod> and WebPage dateModified)
-const SITE_UPDATED = '2026-12-21';
+const SITE_UPDATED = '2026-12-28';
 
 // Official social profiles – used in the footer and as schema.org "sameAs" entity links
 const SOCIAL_LINKS = {

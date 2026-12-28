@@ -12,6 +12,12 @@ var cc = cityContent[location.slug];
           <% }); %>
         </ul>
 
+        <% if (cc.focus) { %>
+        <h3><%= cc.focus.title %></h3>
+        <% cc.focus.paras.forEach(function (p) { %><p><%= p %></p>
+        <% }); %>
+        <p><a href="/services/<%= cc.focus.slug %>"><%= cc.focus.linkText %></a></p>
+        <% } %>
         <h3>Homes and Businesses in <%= location.name %></h3>
         <p><%= cc.property %></p>
         <% if (cc.advice) { %>

@@ -28,6 +28,16 @@ module.exports = {
       ['Termites in new construction', `Termites are common in Gurgaon's soil and attack wooden interiors in villas and apartments.`],
       ['Wildlife near the Aravallis', `Homes near the Aravalli hills may see snakes, scorpions and spiders, especially in summer and the monsoon.`]
     ],
+    focus: {
+      title: 'Rodent Control in Gurgaon (Gurugram)',
+      slug: 'rodent-control',
+      linkText: 'Read the full rodent control guide',
+      paras: [
+        `Gurgaon gives rats two easy homes: open plots and construction sites between finished towers, and the shared basements, garbage rooms and service shafts of high-rise societies. When a neighbouring plot is dug up or floods in the monsoon, the rats living there move into the nearest building.`,
+        `In apartments they usually climb through plumbing and cable shafts, so a flat on a high floor can have rats too. In villas and builder floors the usual entry points are gaps under gates, drain covers and air-conditioner pipe holes. Offices and food courts most often see them above false ceilings, where chewed data and power cables are the first sign.`,
+        `Baiting alone rarely lasts here, because new rats arrive from outside. A lasting treatment starts with finding and sealing entry points, then uses traps indoors and tamper-resistant bait stations outside, followed by a check visit. In a housing society, treating the basement and garbage room together with the affected flats works far better than treating one flat.`
+      ]
+    },
     property: `Corporate offices and premium residences in Gurgaon often prefer odourless, low-disruption treatments scheduled outside working hours, with regular reports for facility managers.`
   },
   'ghaziabad': {

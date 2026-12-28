@@ -85,20 +85,14 @@ locals.page = {
   ],
   schema: {
     "@context":    "https://schema.org",
-    "@type":       "LocalBusiness",
-    "name":        siteName + " – ${safeName}",
+    "@type":       "Service",
+    "serviceType": "Pest control",
+    "name":        "Pest Control in ${safeName}",
     "description": "${escapeForJS(metaDesc)}",
     "url":         siteUrl + "/pest-control-in/${loc.slug}",
-    "telephone":   phone,
-    "address": {
-      "@type":           "PostalAddress",
-      "addressLocality": "${safeName}",
-      "addressRegion":   "${safeState}",
-      "addressCountry":  "IN"
-    },
-    "geo": { "@type": "GeoCoordinates", "latitude": ${loc.lat}, "longitude": ${loc.lng} },
+    "areaServed":  { "@type": "City", "name": "${safeName}", "containedInPlace": { "@type": "AdministrativeArea", "name": "${safeState}" } },
     "image":       siteUrl + "/images/logo.png",
-    "parentOrganization": { "@id": siteUrl + "/#organization" }
+    "provider": { "@id": siteUrl + "/#organization" }
   },
   faqSchema: {
     "@context": "https://schema.org",
@@ -109,7 +103,7 @@ locals.page = {
       { "@type": "Question", "name": "Do you offer emergency pest control services in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, we provide same-day emergency pest control services in ${safeName}. Whether it\\'s termites, cockroaches, or bed bugs, call us immediately for urgent assistance available 24/7." } },
       { "@type": "Question", "name": "What areas of ${safeName} do you service?", "acceptedAnswer": { "@type": "Answer", "text": "We serve all residential areas, commercial complexes, industrial zones, hospitals, hotels, restaurants, and all establishments across ${safeName} and its suburbs with our network of trained technicians." } },
       { "@type": "Question", "name": "Is your pest control service safe for families and pets in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely yes. All pest control treatments in ${safeName} use low-toxicity products. Our technicians follow strict safety protocols to protect your family, children, and pets." } },
-      { "@type": "Question", "name": "What is your service guarantee in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "We offer an industry-leading 3-month service guarantee. If pests return within 3 months of treatment in ${safeName}, we will re-treat your property absolutely free of charge." } },
+      { "@type": "Question", "name": "What is your service guarantee in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "We offer a 3-month service guarantee. If pests return within 3 months of treatment in ${safeName}, we will re-treat your property absolutely free of charge." } },
       { "@type": "Question", "name": "How quickly can I book pest control in ${safeName}?", "acceptedAnswer": { "@type": "Answer", "text": "You can book online, via WhatsApp, or by phone. Most appointments in ${safeName} are confirmed within 30 minutes, and same-day service is often available depending on technician availability." } }
     ]
   }
@@ -228,7 +222,7 @@ locals.page = {
         { q: 'Can you provide same-day pest control service in ${loc.name}?', a: 'Yes! We offer same-day pest control in ${loc.name} for most pest problems. Call us immediately with your pest issue, and we often send a technician on the same day. Emergency situations receive priority scheduling.' },
         { q: 'What neighborhoods and areas in ${loc.name} do you service?', a: 'We service all residential colonies, commercial complexes, industrial zones, hospitals, hotels, restaurants, offices, warehouses, and every area across ${loc.name} and surrounding suburbs. Our network covers the entire metropolitan area.' },
         { q: 'Are your pest control treatments safe for children, elderly, and pets in ${loc.name}?', a: 'Absolutely yes. All treatments in ${loc.name} use low-toxicity products. Our trained technicians follow strict safety protocols. We provide specific precautions and guidance for families with children and pets.' },
-        { q: 'What exactly does your 3-month service guarantee include?', a: 'Our 3-month guarantee is industry-leading. If pests return within 3 months of treatment in ${loc.name}, we will re-treat your property completely free, including all labor and materials. This covers all pest types in your service agreement.' },
+        { q: 'What exactly does your 3-month service guarantee include?', a: 'If pests return within 3 months of treatment in ${loc.name}, we will re-treat your property completely free, including all labor and materials. This covers all pest types in your service agreement.' },
         { q: 'How do I book pest control services in ${safeName}?', a: 'Call us, WhatsApp us, fill our online form, or email us. Appointments are typically confirmed within 30 minutes. Same-day service is frequently available depending on technician availability and service urgency.' },
         { q: 'Do you offer specialized commercial pest control in ${loc.name}?', a: 'Yes, we provide specialized commercial pest control for offices, restaurants, hotels, hospitals, schools, warehouses, factories, and all commercial establishments in ${loc.name} with customized service schedules.' },
         { q: 'How long does a typical pest control treatment take in ${loc.name}?', a: 'Treatment duration depends on property size and pest type. Most residential cockroach/general pest treatments take 30-60 minutes. Termite and large-scale treatments may take longer. Our technician informs you of expected time before starting work.' },

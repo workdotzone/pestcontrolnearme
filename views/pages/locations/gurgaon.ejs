@@ -21,7 +21,7 @@ var locationFaqs = [
         { q: 'Can you provide same-day pest control service in Gurgaon?', a: 'Yes! We offer same-day pest control in Gurgaon for most pest problems. Call us immediately with your pest issue, and we often send a technician on the same day. Emergency situations receive priority scheduling.' },
         { q: 'What neighborhoods and areas in Gurgaon do you service?', a: 'We service all residential colonies, commercial complexes, industrial zones, hospitals, hotels, restaurants, offices, warehouses, and every area across Gurgaon and surrounding suburbs. Our network covers the entire metropolitan area.' },
         { q: 'Are your pest control treatments safe for children, elderly, and pets in Gurgaon?', a: 'Absolutely yes. All treatments in Gurgaon use low-toxicity products. Our trained technicians follow strict safety protocols. We provide specific precautions and guidance for families with children and pets.' },
-        { q: 'What exactly does your 3-month service guarantee include?', a: 'Our 3-month guarantee is industry-leading. If pests return within 3 months of treatment in Gurgaon, we will re-treat your property completely free, including all labor and materials. This covers all pest types in your service agreement.' },
+        { q: 'What exactly does your 3-month service guarantee include?', a: 'If pests return within 3 months of treatment in Gurgaon, we will re-treat your property completely free, including all labor and materials. This covers all pest types in your service agreement.' },
         { q: 'How do I book pest control services in Gurgaon?', a: 'Call us, WhatsApp us, fill our online form, or email us. Appointments are typically confirmed within 30 minutes. Same-day service is frequently available depending on technician availability and service urgency.' },
         { q: 'Do you offer specialized commercial pest control in Gurgaon?', a: 'Yes, we provide specialized commercial pest control for offices, restaurants, hotels, hospitals, schools, warehouses, factories, and all commercial establishments in Gurgaon with customized service schedules.' },
         { q: 'How long does a typical pest control treatment take in Gurgaon?', a: 'Treatment duration depends on property size and pest type. Most residential cockroach/general pest treatments take 30-60 minutes. Termite and large-scale treatments may take longer. Our technician informs you of expected time before starting work.' },
@@ -31,15 +31,15 @@ var locationFaqs = [
 locationFaqs = cityFaqs(locals.location).concat(locationFaqs.filter(function (f) { return !/#1 rated|neighborhoods and areas|How do I book|specialized commercial|How long does a typical/.test(f.q); }));
 
 locals.page = {
-  title:       "Pest Control in Gurgaon, Haryana | Free Inspection",
-  metaDesc:    "Pest control in Gurgaon, Haryana for cockroaches, termites, mosquitoes, rodents & bed bugs. Same-day service, free inspection, 3-month guarantee.",
+  title:       "Pest Control in Gurgaon (Gurugram) | Free Inspection",
+  metaDesc:    "Pest control in Gurgaon (Gurugram) for cockroaches, termites, mosquitoes, rodents & bed bugs. Free inspection, 3-month guarantee.",
   keywords:    "pest control Gurgaon, pest management Gurgaon, cockroach control Gurgaon, termite control Gurgaon, mosquito control Gurgaon, rodent control Gurgaon",
   canonical:   siteUrl + "/pest-control-in/gurgaon",
   ogImage:     siteUrl + "/images/og-image.jpg",
   geoRegion:   "IN-HR",
   geoPlacename: "Gurgaon",
   geoPosition: "28.4595,77.0266",
-  heroTitle:   "Pest Control Services in Gurgaon",
+  heroTitle:   "Pest Control Services in Gurgaon (Gurugram)",
   heroSubtitle:"Professional pest management for homes \u0026 businesses in Gurgaon, Haryana. Trained technicians, safe treatments, 3-month guarantee.",
   breadcrumbs: [
     { name: "Home",      url: "/" },
@@ -48,20 +48,14 @@ locals.page = {
   ],
   schema: {
     "@context":    "https://schema.org",
-    "@type":       "LocalBusiness",
-    "name":        siteName + " – Gurgaon",
+    "@type":       "Service",
+    "serviceType": "Pest control",
+    "name":        "Pest Control in Gurgaon",
     "description": "Pest control in Gurgaon, Haryana for cockroaches, termites, mosquitoes, rodents & bed bugs. Same-day service, free inspection, 3-month guarantee.",
     "url":         siteUrl + "/pest-control-in/gurgaon",
-    "telephone":   phone,
-    "address": {
-      "@type":           "PostalAddress",
-      "addressLocality": "Gurgaon",
-      "addressRegion":   "Haryana",
-      "addressCountry":  "IN"
-    },
-    "geo": { "@type": "GeoCoordinates", "latitude": 28.4595, "longitude": 77.0266 },
+    "areaServed":  { "@type": "City", "name": "Gurgaon", "alternateName": "Gurugram", "containedInPlace": { "@type": "AdministrativeArea", "name": "Haryana" } },
     "image":       siteUrl + "/images/logo.png",
-    "parentOrganization": { "@id": siteUrl + "/#organization" }
+    "provider": { "@id": siteUrl + "/#organization" }
   },
   faqSchema: {
     "@context": "https://schema.org",

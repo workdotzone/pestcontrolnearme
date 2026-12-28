@@ -21,7 +21,7 @@ var locationFaqs = [
         { q: 'Can you provide same-day pest control service in Hubli-Dharwad?', a: 'Yes! We offer same-day pest control in Hubli-Dharwad for most pest problems. Call us immediately with your pest issue, and we often send a technician on the same day. Emergency situations receive priority scheduling.' },
         { q: 'What neighborhoods and areas in Hubli-Dharwad do you service?', a: 'We service all residential colonies, commercial complexes, industrial zones, hospitals, hotels, restaurants, offices, warehouses, and every area across Hubli-Dharwad and surrounding suburbs. Our network covers the entire metropolitan area.' },
         { q: 'Are your pest control treatments safe for children, elderly, and pets in Hubli-Dharwad?', a: 'Absolutely yes. All treatments in Hubli-Dharwad use low-toxicity products. Our trained technicians follow strict safety protocols. We provide specific precautions and guidance for families with children and pets.' },
-        { q: 'What exactly does your 3-month service guarantee include?', a: 'Our 3-month guarantee is industry-leading. If pests return within 3 months of treatment in Hubli-Dharwad, we will re-treat your property completely free, including all labor and materials. This covers all pest types in your service agreement.' },
+        { q: 'What exactly does your 3-month service guarantee include?', a: 'If pests return within 3 months of treatment in Hubli-Dharwad, we will re-treat your property completely free, including all labor and materials. This covers all pest types in your service agreement.' },
         { q: 'How do I book pest control services in Hubli-Dharwad?', a: 'Call us, WhatsApp us, fill our online form, or email us. Appointments are typically confirmed within 30 minutes. Same-day service is frequently available depending on technician availability and service urgency.' },
         { q: 'Do you offer specialized commercial pest control in Hubli-Dharwad?', a: 'Yes, we provide specialized commercial pest control for offices, restaurants, hotels, hospitals, schools, warehouses, factories, and all commercial establishments in Hubli-Dharwad with customized service schedules.' },
         { q: 'How long does a typical pest control treatment take in Hubli-Dharwad?', a: 'Treatment duration depends on property size and pest type. Most residential cockroach/general pest treatments take 30-60 minutes. Termite and large-scale treatments may take longer. Our technician informs you of expected time before starting work.' },
@@ -31,15 +31,15 @@ var locationFaqs = [
 locationFaqs = cityFaqs(locals.location).concat(locationFaqs.filter(function (f) { return !/#1 rated|neighborhoods and areas|How do I book|specialized commercial|How long does a typical/.test(f.q); }));
 
 locals.page = {
-  title:       "Pest Control in Hubli-Dharwad, Karnataka | Free Inspection",
-  metaDesc:    "Pest control in Hubli-Dharwad, Karnataka for cockroaches, termites, mosquitoes, rodents & bed bugs. Same-day service, free inspection, 3-month guarantee.",
+  title:       "Pest Control in Hubli-Dharwad (Hubballi) | Free Inspection",
+  metaDesc:    "Pest control in Hubli-Dharwad (Hubballi) for cockroaches, termites, mosquitoes, rodents & bed bugs. Free inspection, 3-month guarantee.",
   keywords:    "pest control Hubli-Dharwad, pest management Hubli-Dharwad, cockroach control Hubli-Dharwad, termite control Hubli-Dharwad, mosquito control Hubli-Dharwad, rodent control Hubli-Dharwad",
   canonical:   siteUrl + "/pest-control-in/hubli",
   ogImage:     siteUrl + "/images/og-image.jpg",
   geoRegion:   "IN-KA",
   geoPlacename: "Hubli-Dharwad",
   geoPosition: "15.3647,75.124",
-  heroTitle:   "Pest Control Services in Hubli-Dharwad",
+  heroTitle:   "Pest Control Services in Hubli-Dharwad (Hubballi)",
   heroSubtitle:"Professional pest management for homes \u0026 businesses in Hubli-Dharwad, Karnataka. Trained technicians, safe treatments, 3-month guarantee.",
   breadcrumbs: [
     { name: "Home",      url: "/" },
@@ -48,20 +48,14 @@ locals.page = {
   ],
   schema: {
     "@context":    "https://schema.org",
-    "@type":       "LocalBusiness",
-    "name":        siteName + " – Hubli-Dharwad",
+    "@type":       "Service",
+    "serviceType": "Pest control",
+    "name":        "Pest Control in Hubli-Dharwad",
     "description": "Pest control in Hubli-Dharwad, Karnataka for cockroaches, termites, mosquitoes, rodents & bed bugs. Same-day service, free inspection, 3-month guarantee.",
     "url":         siteUrl + "/pest-control-in/hubli",
-    "telephone":   phone,
-    "address": {
-      "@type":           "PostalAddress",
-      "addressLocality": "Hubli-Dharwad",
-      "addressRegion":   "Karnataka",
-      "addressCountry":  "IN"
-    },
-    "geo": { "@type": "GeoCoordinates", "latitude": 15.3647, "longitude": 75.124 },
+    "areaServed":  { "@type": "City", "name": "Hubli-Dharwad", "alternateName": "Hubballi", "containedInPlace": { "@type": "AdministrativeArea", "name": "Karnataka" } },
     "image":       siteUrl + "/images/logo.png",
-    "parentOrganization": { "@id": siteUrl + "/#organization" }
+    "provider": { "@id": siteUrl + "/#organization" }
   },
   faqSchema: {
     "@context": "https://schema.org",

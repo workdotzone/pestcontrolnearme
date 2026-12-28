@@ -101,7 +101,7 @@ module.exports = {
     property: `In Kochi, homes benefit from pre-monsoon termite and cockroach treatment, and hotels and homestays from regular bed bug and mosquito control.`
   },
   'thiruvananthapuram': {
-    intro: `Thiruvananthapuram, Kerala's capital, is spread over low hills near the Arabian Sea, from the old area around the Padmanabhaswamy Temple to Technopark in Kazhakkoottam. The city is green, with coconut groves, backwaters and beaches nearby. Its humid tropical climate and two monsoon seasons mean pests rarely take a break.`,
+    intro: `Thiruvananthapuram, still widely called Trivandrum, is Kerala's capital. It is spread over low hills near the Arabian Sea, from the old area around the Padmanabhaswamy Temple to Technopark in Kazhakkoottam. The city is green, with coconut groves, backwaters and beaches nearby. Its humid tropical climate and two monsoon seasons mean pests rarely take a break.`,
     challenges: [
       ['Mosquitoes in the wet seasons', `Two monsoons and plenty of greenery lead to high mosquito numbers.`],
       ['Termites', `Humid conditions and wooden fittings make termites a common problem.`],
