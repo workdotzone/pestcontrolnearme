@@ -305,7 +305,8 @@ app.get('/contact', (req, res) => {
 // Vercel environment variables (never commit these):
 //   GMAIL_USER          required – the Gmail address that sends, e.g. jitendra.gupta700@gmail.com
 //   GMAIL_APP_PASSWORD  required – 16-character App Password (needs 2-Step Verification on that account)
-//   CONTACT_TO_EMAIL    optional – where enquiries go (default: GMAIL_USER)
+// Every enquiry goes to this address.
+const ENQUIRY_EMAIL = 'jitendra.gupta700@gmail.com';
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clip = (v, n) => String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, n);   // single-line fields
 
@@ -329,9 +330,10 @@ async function sendLeadEmail(lead) {
   ];
   await getMailer().sendMail({
     from: { name: 'PestControlNearMe Website', address: process.env.GMAIL_USER },
-    to: process.env.CONTACT_TO_EMAIL || process.env.GMAIL_USER,
+    to: ENQUIRY_EMAIL,
     replyTo: lead.email || undefined,
-    subject: `Pest Control Near Me – New enquiry: ${lead.service} in ${lead.city} (${lead.name})`,
+    // Details after the dash keep Gmail from stacking different customers into one conversation
+    subject: `New enquiry from Pest Control Near Me – ${lead.name}, ${lead.service}${lead.city ? ' in ' + lead.city : ''}`,
     text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
     html: '<h2>New pest control enquiry</h2><table cellpadding="6" style="border-collapse:collapse">' +
       rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${escapeHtml(v).replace(/\n/g, '<br>')}</td></tr>`).join('') +
